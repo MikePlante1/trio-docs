@@ -67,23 +67,34 @@ Trio has an Onboarding Wizard that walks you through these steps when you first 
 
 ## **Step 1:** Prepare Trio
 
-In this step, you'll configure diagnostics sharing, optionally sync with Nightscout, and enter other essential setup information.
+Before the first setting, the Onboarding Wizard shows a welcome screen, a short Startup Guide and an Overview of the five chapters: Prepare Trio, Therapy Settings, Delivery Limits, Algorithm Settings and Permission Requests. Trio estimates that onboarding takes about 15 to 30 minutes.
+
+In this step, you'll optionally sync with Nightscout and enter other essential setup information.
+
+!!! warning "Do not force quit the app during onboarding"
+    You can pause at any time. Your entries are saved when you complete the wizard. If you force quit the app before you finish onboarding, your progress is not saved.
 
 <div class="grid" markdown>
 
 === "During Onboarding"
     ### Diagnostics
 
-    By default, Trio collects crash reports and other anonymized data related to errors, exceptions, and overall app performance. Sharing this data helps developers maintain and improve the app. This is completely anonymous and optional.
-
-    !!! tip
-    
-        If you select `Enable Sharing`, you must also read and accept the Privacy Policy in the Onboarding Wizard before you are able to proceed.
+    The Onboarding Wizard does not ask about diagnostics. By default, Trio shares anonymous crash reports and usage data, which helps developers maintain and improve the app. This is optional. You can change it or turn it off after onboarding (see the **After Onboarding** tab).
 
     ### Nightscout
 
     Nightscout is a cloud-based platform that allows you to store your diabetes data.  
     Nightscout is not required and can be added at a later time under [Services](settings/services/nightscout.md) in the Settings menu of the app.
+
+    If you choose `Setup Nightscout for Trio`, the wizard asks you to connect to your Nightscout site and to choose what Trio uploads. It then offers two options for your therapy settings:
+
+    - `Import Settings`: Trio imports the glucose targets, basal rates, carb ratios and insulin sensitivities of the active profile in your Nightscout site. You still review each of them in [Step 2](#step-2-therapy-settings).
+    - `Configure Yourself`: you enter your therapy settings by hand in [Step 2](#step-2-therapy-settings).
+
+    If your Nightscout site holds more than one profile, `Import Settings` also brings the other profiles into Trio as [Therapy Profiles](settings/therapy/therapy-profiles.md). If a profile cannot be imported, Trio shows the message "Some Profiles Were Not Imported" with the reason for each one. You can create the missing profiles later in **Settings > Therapy > Therapy Profiles**.
+
+    !!! warning "Check imported values"
+        Imported settings are only as good as the values stored in Nightscout. Review every value in Step 2 before you continue, and check any imported therapy profiles before you activate them.
     
     ### Units & Pump
     
@@ -92,7 +103,7 @@ In this step, you'll configure diagnostics sharing, optionally sync with Nightsc
 === "After Onboarding"
     ### Edit Diagnostics
     
-    To enable or disable sharing after you've completed onboarding, open the settings menu, then Features, then App Diagnostics. Here you will find the ability to adjust sharing as well as the Privacy Policy.
+    To change or disable sharing after you've completed onboarding, open the settings menu, then Features, then App Diagnostics. Here you can choose between `Enable Full Sharing`, `Crash Reports Only` and `Disable Sharing`, and read what is sent and the privacy details.
     
     ### Edit Nightscout
     
@@ -127,6 +138,8 @@ The next step is to enter your Therapy Settings. These include:
 
 === "During Onboarding"
     
+    Each of the four screens shows a chart of your schedule and a list of entries. Tap **Add** to add an entry, and tap an entry to change its value or start time.
+
     For more information about each therapy setting in this step, use the links below:
     
     - [Glucose Targets](settings/therapy/glucose-targets.md)  
@@ -146,6 +159,8 @@ The next step is to enter your Therapy Settings. These include:
     - [Basal Rates](settings/therapy/basal-rates.md#how-to-enter-your-basal-profiles-into-trio)  
     - [Carb Ratios (CR)](settings/therapy/carb-ratios.md#how-to-enter-your-carb-ratios-cr-into-trio)  
     - [Insulin Sensitivities (ISF)](settings/therapy/isf.md#how-to-enter-your-isf-into-trio)  
+
+    The settings you enter during onboarding become your **Default** therapy profile. If you need different settings at different times, for example on work days and weekends, you can add more profiles later. See [Therapy Profiles](settings/therapy/therapy-profiles.md).
 
 </div>
 
@@ -214,6 +229,9 @@ To configure the algorithm, you'll define the settings for Autosens, Super Micro
     
     **Step 2: Set [Autosens Max](settings/algorithm/autosens.md#autosens-max)**  
     This is the upper limit of the Autosens Ratio.  
+
+    **Step 2a: [Rewind Resets Autosens](settings/algorithm/autosens.md#rewind-resets-autosens)**  
+    This step only appears if the pump model you selected in Step 1 reports a reservoir rewind (MiniMed, Dana and Tandem Mobi). It resets the Autosens Ratio when you rewind your pump.  
     
     ### [Super Micro Bolus (SMB)](settings/algorithm/smb-settings.md)
     SMB (Super Micro Bolus) is an oref algorithm feature that delivers small, frequent boluses instead of temporary basal adjustments, creating a more responsive system. The onboarding options are different depending on what you choose for Step 3.
@@ -289,6 +307,7 @@ To configure the algorithm, you'll define the settings for Autosens, Super Micro
     
     - [Autosens Min](settings/algorithm/autosens.md#autosens-min)  
     - [Autosens Max](settings/algorithm/autosens.md#autosens-max)  
+    - [Rewind Resets Autosens](settings/algorithm/autosens.md#rewind-resets-autosens)  
     
     ### Edit Super Micro Bolus (SMB)
     [SMB (Super Micro Bolus)](settings/algorithm/smb-settings.md) is an oref algorithm feature that delivers small, frequent boluses instead of temporary basal adjustments, creating a more responsive system.
@@ -328,7 +347,11 @@ To configure the algorithm, you'll define the settings for Autosens, Super Micro
 - - -
 
 ## **Step 5:** Notifications
+In the Onboarding Wizard, Steps 5 and 6 form the chapter called "Permission Requests".
+
 In this step you will allow Trio to send you notifications. These include alerts, sounds, and icon badges of your choosing. Notifications give you important Trio information without requiring you to open the app. It is essential that these are allowed in your iPhone system settings. Once you complete onboarding, you can customize your notifications. 
+
+If you do not allow notifications here, a red banner appears on Trio's main screen after onboarding. It guides you to the iOS Settings app, where you can enable them.
 
 To edit Notifications after you've completed onboarding, head over to the [Notifications](settings/notifications/index.md) section for more information on each type of notification and how to edit them.
 - - -
@@ -355,6 +378,9 @@ These cannot be completed until you've finished onboarding, but _must_ be comple
 [Connect your Insulin Pump](settings/devices/pump.md)  
 [Connect your CGM](settings/devices/cgm.md)  
 [Connect your Watch](settings/devices/smart-watch.md)  
+
+!!! note "After you add your pump"
+    Trio checks your basal rates against the pump you add. If a therapy profile contains a basal rate that the pump does not support, or a rate above your Max Basal, Trio sends a **Profiles Need Attention** notification. Open **Settings > Therapy > Therapy Profiles** to see the reason and correct the profile. See [Profiles That Cannot Be Activated](settings/therapy/therapy-profiles.md#profiles-that-cannot-be-activated).
 
 - - -
 
