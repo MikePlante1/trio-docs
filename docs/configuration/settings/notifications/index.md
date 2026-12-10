@@ -12,13 +12,13 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 
     - - -
     
-    Set up and customize Trio's alerts and notifications
+    Set up glucose alarms, device alarms, alarm sounds, and snoozing
 
 -   __[Live Activity](live-activity.md)__
 
     - - -
     
-    Configure live activity widgets
+    Show Trio data on the Lock Screen and Dynamic Island
     
 -   __[Calendar Events](calendar-events.md)__
 
