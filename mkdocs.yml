@@ -298,6 +298,7 @@ nav:
           - Therapy:
               - configuration/settings/therapy/index.md
               - Units and Limits: configuration/settings/therapy/units-limits.md
+              - Therapy Profiles: configuration/settings/therapy/therapy-profiles.md
               - Glucose Targets: configuration/settings/therapy/glucose-targets.md
               - Basal Rates: configuration/settings/therapy/basal-rates.md
               - Carb Ratios: configuration/settings/therapy/carb-ratios.md

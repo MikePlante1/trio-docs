@@ -84,6 +84,8 @@ Your carbohydrate sensitivity can vary throughout the day due to hormones, activ
 - First entry must start at 00:00 (midnight)
 - Each CR applies from its start time until the next entry
 
+If you need a different CR schedule at certain times, for example on work days and weekends, you can store several sets of settings as [Therapy Profiles](../../configuration/settings/therapy/therapy-profiles.md) and switch between them.
+
 **Example CR Schedule:**
 
 | Time | CR (g/U) | Why It Might Vary |

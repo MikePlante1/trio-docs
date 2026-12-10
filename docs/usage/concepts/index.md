@@ -47,3 +47,7 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
     How to test your Carb Ratio (CR)
     
 </div>
+
+!!! tip "More than one set of settings"
+    Basal rates, insulin sensitivities, carb ratios and glucose targets are stored together as a therapy profile. If you need different settings at different times, for example on work days and weekends, see [Therapy Profiles](../../configuration/settings/therapy/therapy-profiles.md). Agree the values of every profile with your care team.
+

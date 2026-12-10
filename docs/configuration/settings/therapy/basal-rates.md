@@ -2,7 +2,7 @@
 
 !!! tip "Highlights"
     
-	 - Basal profile can be imported from a Medtronic pump or Nightscout account
+	 - Basal profile can be imported from your Nightscout account during the first-time setup (onboarding)
      - Walsh calculation may help you with a starting basal rate to adjust from
 	 - Adjust your basal profile by doing fasting experiments and reviewing your IOB at times of fasting
     
@@ -44,28 +44,45 @@ You can also monitor your IOB to determine if your basal profile is accurate. Co
 
 ### Step 1
 
-Enter the Basal Profile screen
+Go to **Settings > Therapy > Basal Rates**.
 
 ![Basal Profile Menu](img/basal_profile_menu.png){ width="600px"  }
 {align=center}
 
+!!! info "Which profile am I editing?"
+    This screen edits the **active** [Therapy Profile](therapy-profiles.md). If you have more than one profile, a banner at the top shows the profile's name and "Active". To edit the basal rates of a profile that is not active, go to **Settings > Therapy > Therapy Profiles**, open the profile and tap **Edit** under Basal Rates.
+
 ### Step 2
 
-Tap the "Add Rate +" on the top right of the screen until you have the number of basal rates you require. Then, edit each rate by tapping the arrow to the right of the basal rate.
+The screen shows a 24 hour chart of your schedule, followed by the list of **Entries**. Tap **Add** (the plus symbol at the top right of the Entries list) until you have the number of basal rates you require. Then, tap an entry to open the pickers for its value and its start time.
 
 ![Add Edit Basal](img/basal_profile.png){ width="300px"  }
 {align=center}
 
 ### Step 3
 
-Adjust the rate
+Adjust the rate (in U/hr) with the picker on the left.
+
+The picker only offers rates that can be saved:
+
+- With a pump connected, it offers the basal rates your pump model supports. The size of the steps depends on the pump.
+- Without a pump, it offers 0.05 U/hr to 10 U/hr in steps of 0.05 U/hr.
+- In both cases, it only offers rates up to your [Max Basal](units-limits.md#max-basal).
+- A rate of 0 U/hr cannot be scheduled.
+
+Below the list, **Total** shows the sum of your scheduled basal insulin in U/day. Use it to check your entries.
 
 ![Edit Basal Rate](img/set_basal_profile_rate.png){ width="600px"  }
 {align=center}
 
 ### Step 4
 
-Adjust the time
+Adjust the start time with the picker on the right. Each entry applies from its start time until the next entry starts.
+
+- The first entry always starts at midnight. Its time cannot be changed.
+- Start times are on the hour or half hour.
+- Two entries cannot start at the same time.
+- A schedule can have at most 48 entries.
 
 ![Edit Basal Time](img/set_basal_profile_time.png){ width="600px"  }
 {align=center}
@@ -76,14 +93,25 @@ Repeat Steps [2](#step-2), [3](#step-3), and [4](#step-4) until all basal rates 
 
 ### Delete a Basal Rate
 
-Should you need to delete a basal rate, just swipe left on the rate you need to remove. 
+Should you need to delete an entry, just swipe left on the entry you need to remove. The last remaining entry cannot be deleted.
 
 ![Delete Basal](img/5_delete_basal.png){ width="300px"  }
 {align=center}
 
 ### Step 6 **IMPORTANT**
 
-Save your changes!
+Save your changes! Tap **Save** at the bottom of the screen. The button can only be tapped when there is a change to save. If you leave the screen without saving, your changes are lost.
+
+When you save the basal rates of the active profile, Trio sends the new basal schedule to your pump. Keep the pump close to your phone.
+
+- If the pump does not accept the schedule, Trio shows "Unable to Save" and your changes are **not** saved. Trio keeps using the previous basal rates.
+- If insulin delivery is suspended, Trio does not send the schedule. Resume delivery first, then save again.
+- Without a pump connected, basal rates of the active profile cannot be saved.
+
+!!! warning "If the editor says some rates are not supported"
+    You may see this message at the top of the screen: "Some basal rates of this schedule are above the max basal rate or are not rates your pump supports. Each is shown as the nearest rate that can be saved. Check them before you save."
+
+    This can happen after you change pump model or lower Max Basal. It can also happen on pumps with 0.01 U/hr steps if the schedule was saved with an older version of Trio. The rates shown in the list are then **not** exactly the rates that were stored. Check every entry against the values agreed with your care team, correct them where needed, then tap **Save**. The **Save** button is available even if you change nothing, so that you can store the corrected rates.
 
 ![Save Changes](img/save_profile.png){ width="300px"  }
 {align=center}

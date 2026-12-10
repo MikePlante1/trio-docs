@@ -60,6 +60,8 @@ Because insulin needs vary throughout the day due to circadian rhythms, hormone 
 - The first entry must start at 00:00 (midnight)
 - Each rate applies from its start time until the next scheduled rate
 
+Your basal schedule is stored in a therapy profile, together with your carb ratios, insulin sensitivities and glucose targets. If one schedule does not fit every week, for example work days and weekends, you can keep several profiles and switch between them. See [Therapy Profiles](../../configuration/settings/therapy/therapy-profiles.md).
+
 **Example Basal Schedule:**
 
 | Time | Basal Rate<br>(U/hr) | Why It Might Vary |
@@ -84,6 +86,11 @@ The allowed basal rate range depends on your insulin pump:
 
 !!! warning "Max Basal Safety Limit"
     In addition to your pump's maximum, Trio has a **Max Basal** safety setting (default: 2.0 U/hr) that prevents the algorithm from setting temporary basal rates above this value. Make sure your Max Basal setting is appropriate for your needs.
+
+    Max Basal also limits your scheduled basal rates. The basal rate editor only offers rates up to Max Basal, and a [Therapy Profile](../../configuration/settings/therapy/therapy-profiles.md) with a rate above Max Basal cannot be activated.
+
+!!! note "Scheduled rates in Trio"
+    The table shows what the pumps accept. In Trio, a scheduled basal rate must be above 0 U/hr, even on pumps that accept 0. The basal rate editor only offers the rates your connected pump supports. Temporary basal rates set by the algorithm can still be 0 U/hr.
 
 ## Testing Your Basal Rates
 

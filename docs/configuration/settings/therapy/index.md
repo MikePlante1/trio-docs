@@ -2,7 +2,7 @@
 
 ![Trio Logo](../../../assets/images/trio-logo.png){ .skip-lightbox width="75" align="left" }
 
-Welcome to the Therapy Settings homepage! Here you will find the "Trio" of core settings, your basal rates, ISF, and CR. You'll also find the units and targets essential for a functioning Trio closed loop.
+Welcome to the Therapy Settings homepage! Here you will find the "Trio" of core settings, your basal rates, ISF, and CR. You'll also find the units and targets essential for a functioning Trio closed loop. Basal rates, carb ratios, insulin sensitivities and glucose targets together form a [Therapy Profile](therapy-profiles.md). Trio always uses the active profile, and the four editors below edit the active profile.
 
 - - -  
 
@@ -15,6 +15,12 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
     - - -
     
     Set your preferred glucose units and main dosing limitations
+
+-   __[Therapy Profiles](therapy-profiles.md)__
+
+    - - -
+    
+    Store several named sets of basal rates, carb ratios, insulin sensitivities and glucose targets, and switch between them by hand or on a weekly schedule
 
 -   __[Glucose Targets](glucose-targets.md)__
 

@@ -19,7 +19,7 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 
     - - -
     
-    Set your "Trio" of core settings (Basal, ISF, and CR), Glucose Target, and Units & Limits
+    Set your "Trio" of core settings (Basal, ISF, and CR), Glucose Target, Units & Limits, and [Therapy Profiles](therapy/therapy-profiles.md)
     
 -   __[Algorithm](algorithm/index.md)__
 

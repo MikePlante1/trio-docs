@@ -123,6 +123,8 @@ Your insulin sensitivity varies throughout the day due to hormones, activity, an
 - First entry must start at 00:00 (midnight)
 - Each ISF applies from its start time until the next entry
 
+If you need a different ISF schedule at certain times, for example on work days and weekends, you can store several sets of settings as [Therapy Profiles](../../configuration/settings/therapy/therapy-profiles.md) and switch between them.
+
 **Example ISF Schedule:**
 
 | Time | ISF (mg/dL/U) | Why It Might Vary |
