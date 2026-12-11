@@ -22,7 +22,7 @@ Additional remote capabilities are offered for Trio using the *LoopFollow* app w
 | *LoopFollow* Remote Type | Options|
 |:--|:--|
 | ***Nightscout*** | Set and Cancel Temp Target |
-| **Trio Remote Control** | Meal (Carbs or Carbs & Bolus)<br>Bolus<br>Temp Target<br>Overrides |
+| **Trio Remote Control** | Meal (Carbs or Carbs & Bolus)<br>Edit or delete a meal<br>Bolus<br>Temp Target<br>Overrides<br>Therapy Profiles |
 
 ??? question "How does this differ from Trio 0.2.x?"
     Trio can use *Nightscout* Careportal to enter `Carb Correction`, and start and cancel `Temporary Target`.
@@ -44,7 +44,7 @@ Remote control must be enabled on the Trio phone or no remote information is acc
 
 > You can search for this screen in Trio settings or go through the sequence: Trio, Settings, Features, Remote Control.
 
-Once Remote Control is enabled, a Shared Secret is available. This is only used if you want to [Configure *LoopFollow* Trio Remote Control](https://loopfollowdocs.org/remote/remote-control-trio/#configure-loopfollow-trio-remote-control).
+A Shared Secret is shown on the same screen. Trio creates one for you the first time you open the screen. This is only used if you want to [Configure *LoopFollow* Trio Remote Control](https://loopfollowdocs.org/remote/remote-control-trio/#configure-loopfollow-trio-remote-control).
 
 ![Trio remote control settings](img/trio-enable-remote-control.png){width="300"}
 {align="center"}
@@ -52,6 +52,14 @@ Once Remote Control is enabled, a Shared Secret is available. This is only used 
 When Remote Control is enabled on the Trio app and the *LoopFollow* phone is properly configured, you can add carbs, send boluses, set or cancel overrides or temporary targets from the *LoopFollow* phone to the Trio phone via *Apple* push notifications.
 
 The `SHARED SECRET` should be copied from the Trio phone and added to the [`Shared Secret`](https://loopfollowdocs.org/remote/remote-control-trio/#shared-secret_1) row of the *LoopFollow* Remote Settings screen as part of the configuration for using *LoopFollow*.
+
+The screen has two buttons:
+
+* **Copy Secret** copies the Shared Secret so you can paste it into *LoopFollow*.
+* **Generate Secret** replaces the Shared Secret with a new one. The old secret stops working at once. You must enter the new secret in *LoopFollow* before remote commands work again. Use this if you think someone else knows your secret.
+
+!!! danger "Keep the Shared Secret private"
+    Anyone who has your Shared Secret and the other *LoopFollow* remote settings may be able to send insulin commands to the Trio phone. Do not post it in screenshots, chats or support requests. Share it only with the caregivers you trust to dose insulin.
 
 !!! warning "Important"
     The ability for the Trio app to be remotely controlled will be **disabled** when `Enable Remote Control` is turned OFF, even if you have *LoopFollow* configured with the correct shared secret or your *Nightscout* URL has Careportal access. This is for the protection of the Trio user, so that they **always** are the primary controller of their insulin dosing app.
@@ -87,12 +95,45 @@ The sequence for a remote command is
 * *Trio* sends a real-time response via *Apple Push Notifications*
 * *Apple Push Notifications* sends the response to the *LoopFollow* phone
 
-*Trio* also uploads the treatments to *Nightscout* and *LoopFollow* presents those treatments on the *LoopFollow* mainb screen.
+*Trio* also uploads the treatments to *Nightscout* and *LoopFollow* presents those treatments on the *LoopFollow* main screen. When *Trio* rejects a command, it also uploads a note with the reason to *Nightscout*.
 
 *LoopFollow* also provides logs and reports for these treatements.
 
 ![loopfollow trio remote control choices](img/lf-trc.jpg){width="300"}
 {align=center}
+
+!!! note "Your version of *LoopFollow* decides what you can send"
+    This page describes what Trio v1.1.0 accepts and how Trio checks each command. Editing and deleting meals and the Therapy Profile commands are new in Trio v1.1.0. They only appear in *LoopFollow* if your *LoopFollow* version supports them. The *LoopFollow* screens may look different from the steps and pictures below. Check the [LoopFollowDocs](https://loopfollowdocs.org/remote/remote-control-trio/) for your version.
+
+### Checks Trio Makes on Every Command
+
+Trio checks every remote command before it does anything:
+
+1. **Remote Control is on.** If `Enable Remote Control` is off, the command is ignored.
+2. **The Shared Secret matches.** Commands are encrypted with the Shared Secret. A command made with a different secret cannot be read and is rejected.
+3. **The command is recent.** A command that was sent more than 12 minutes ago is rejected. A command dated more than 2 minutes in the future is rejected too. The phones' clocks must be roughly correct. Push notifications can be delayed, so an older command is refused and not carried out late.
+4. **The command is new.** The same command is never carried out twice, even if it arrives twice.
+5. **One at a time.** Commands are handled one after another, in the order they arrive.
+
+After these checks, the checks for the type of command follow. They are described in the sections below.
+
+### Commands Trio Accepts
+
+This table is for reference. *LoopFollow* fills in these values for you.
+
+| Command (`command_type`) | Values it carries | What Trio does |
+|---|---|---|
+| `bolus` | `bolus_amount` (units) | Delivers a bolus after the [bolus checks](#remote-bolus). |
+| `meal` | `carbs`, `fat`, `protein` (whole grams, at least one of them), optional `bolus_amount`, optional `scheduled_time` | Logs a meal, and delivers the bolus if one is included. See [Remote Meal](#remote-meal). |
+| `edit_meal` | `meal_id`, `carbs`, `fat`, `protein`, `scheduled_time` (all needed) | Replaces a meal. See [Edit or Delete a Meal](#edit-or-delete-a-meal). |
+| `delete_meal` | `meal_id` | Deletes a meal. |
+| `temp_target` | `target` (mg/dL, whole number), `duration` (minutes) | Starts a temporary target. |
+| `cancel_temp_target` | none | Stops the running temporary target. |
+| `start_override` | `overrideName` | Starts the override preset with that name. |
+| `cancel_override` | none | Stops the running override. |
+| `switch_profile`, `save_profile`, `delete_profile`, `save_scheduled_switches` | Therapy Profile data | See [Therapy Profiles](#therapy-profiles). |
+
+Every command also carries the time it was sent, and can carry the details Trio needs to send its answer back to the *LoopFollow* phone. Trio rejects any command type it does not know.
 
 ### Remote Meal
 
@@ -113,21 +154,25 @@ The Remote Meal command allows you to log carbohydrates (and optionally fat and 
 #### What Happens When Trio Receives a Meal Command
 
 1. **Validation**: Trio checks that:
-    - At least one macronutrient (carbs, fat, or protein) is provided
+    - At least one of carbs, fat, or protein is provided
     - Carbs don't exceed your Max Carbs setting
     - Fat doesn't exceed your Max Fat setting
     - Protein doesn't exceed your Max Protein setting
-    - No newer carb entries exist (prevents accidental duplicates)
+    - If a bolus is included, it is within your Max Bolus and Max IOB settings (see Remote Bolus section)
+    - No carb entry was recorded on the Trio phone that the sender had not seen (prevents accidental duplicates, see [Treatments the Sender Did Not Know About](#treatments-the-sender-did-not-know-about))
+    - If a bolus is included, no significant insulin was delivered that the sender had not seen
+
+    If any check fails, nothing is logged and no insulin is delivered.
 
 2. **Carb Entry Creation**: Trio creates a carb entry with:
-    - The macronutrients you specified
-    - A note: "Remote meal command"
-    - FPU (Fat Protein Units) enabled if fat OR protein is present
+    - The carbs, fat and protein you specified
+    - The note "📡", which marks it as a remote entry
+    - Fat and protein converted to carb equivalents (FPU, Fat Protein Units) if fat OR protein is present
     - Scheduled time (if provided)
 
 3. **Bolus Delivery** (if bolus amount was included):
     - The bolus is delivered immediately (even if the meal is scheduled)
-    - Bolus validation checks are performed (see Remote Bolus section)
+    - If the bolus fails after the carbs were stored, the carbs stay logged. Trio answers "Carbs were stored, but the bolus failed" with the reason. Do not send the whole meal again. Check Trio first.
 
 4. **Response Notification**: *Trio* sends a success or failure notification to *LoopFollow* via APNS
 
@@ -138,15 +183,15 @@ The Remote Meal command allows you to log carbohydrates (and optionally fat and 
 
 #### Safety Features
 
-- **Duplicate Prevention**: Won't log carbs if a newer entry already exists
+- **Duplicate Prevention**: Won't log carbs if a carb entry exists that the sender had not seen
 - **Limit Enforcement**: Respects your Max Carbs, Max Fat, and Max Protein settings
-- **FPU Calculation**: Automatically enables Fat Protein Units for low-carb, high-fat/protein meals
+- **FPU Calculation**: Creates Fat Protein Units when the meal includes fat or protein
 - **Nightscout Logging**: All remote meals are logged for audit trail
 
 #### Use Cases
 
 - **Pre-bolusing**: Schedule a meal for 15-30 minutes in the future while delivering insulin now
-- **Macronutrient Tracking**: Log fat and protein for better extended bolus calculations
+- **Macronutrient Tracking**: Log fat and protein together with the carbs
 - **Meal + Bolus**: Deliver a complete meal bolus remotely in one command
 - **Caregiver Support**: Parents can log meals for children at school
 
@@ -154,6 +199,43 @@ When entering meals and choosing to schedule the meal, any bolus included in the
 
 ![scheduled meal warning](img/lf-trc-scheduled-meal.png){width="300"}
 {align=center}
+
+### Edit or Delete a Meal
+
+New in Trio v1.1.0: a meal that is already in Trio can be changed or removed remotely. This is meant for correcting a mistake, for example a wrong carb amount.
+
+**Delete a meal** removes the meal, together with the fat and protein carb equivalents that belong to it.
+
+**Edit a meal** replaces the meal with a new one. The command must carry the new carbs, fat, protein and meal time. The note of the original meal is kept.
+
+Trio rejects the command when:
+
+- the meal cannot be found. It may already have been deleted or changed on the Trio phone.
+- the meal is older than 24 hours, or is dated more than 12 hours in the future. For an edit, the same limits apply to the new meal time.
+- for an edit: an amount is negative, all amounts are zero (delete the meal instead), or an amount is above your Max Carbs, Max Fat or Max Protein setting.
+- the command also carries a bolus, temp target or override value. Editing or deleting a meal never delivers insulin.
+
+After a change, Trio recalculates right away, so COB (carbs on board) and the next dosing decision use the corrected meal.
+
+!!! warning "Insulin already given is not changed"
+    Editing or deleting a meal does not take back a bolus or any other insulin that was already delivered for it. If you remove or reduce carbs after insulin was given, watch glucose closely and be ready to treat a low. If you are unsure what to do, contact your care team.
+
+### Treatments the Sender Did Not Know About
+
+A caregiver decides on a bolus or meal from what *LoopFollow* shows. If something happened on the Trio phone that *LoopFollow* did not show yet, that decision could be wrong. So Trio refuses:
+
+- **a remote bolus** (alone or with a meal) when insulin was delivered that the sender could not have known about, and that insulin adds up to 20% or more of the requested bolus. All insulin boluses count: manual boluses, automatic boluses (SMBs), external insulin, other remote boluses, and a bolus that is still being delivered.
+- **a remote meal** when any carb entry was recorded that the sender could not have known about.
+
+"Could not have known about" means:
+
+- the treatment is dated after the command was sent, or
+- if *LoopFollow* tells Trio which treatment was the newest one it had seen in *Nightscout*, and Trio uploads to *Nightscout*: the treatment was uploaded after that one, or has not been uploaded yet.
+
+Trio looks back 6 hours for this check. The answer tells you what was found, for example "Command rejected: 1.5 U of insulin was delivered after the command was sent (or after the newest treatment you had seen)." Refresh *LoopFollow*, look at the current IOB and treatments, and then decide again.
+
+!!! note
+    Because of this check, a remote bolus can be refused when the Trio phone has not been able to upload to *Nightscout* for a while. The answer then says that insulin "has not been uploaded to Nightscout yet".
 
 ### Remote Bolus
 
@@ -168,26 +250,23 @@ The Remote Bolus command allows you to deliver insulin remotely via LoopFollow. 
 
 #### What Happens When Trio Receives a Bolus Command
 
-1. **Validation**: Trio performs comprehensive safety checks:
-    - Bolus amount is provided and greater than 0
+1. **Validation**: Trio performs these safety checks:
+    - Bolus amount is provided
     - Bolus amount doesn't exceed your Max Bolus setting
-    - Current IOB (Insulin on Board) is calculable
+    - Current IOB (Insulin on Board) is known
     - Current IOB + bolus amount doesn't exceed Max IOB
-    - No recent bolus >20% of the requested amount in the last 10 minutes
-    - APSManager is available and functioning
+    - No significant insulin was delivered that the sender had not seen (see [Treatments the Sender Did Not Know About](#treatments-the-sender-did-not-know-about))
 
 2. **Insulin Delivery**: If all checks pass:
+    - Trio answers "Initiating bolus..."
     - Trio sends the bolus command to your insulin pump
-    - The pump delivers the insulin
-    - Trio monitors the delivery for completion
+    - When the pump has accepted the bolus, Trio answers "Bolus started"
 
+    If Trio cannot tell whether the pump delivered the bolus, it answers "Bolus may have been delivered. Check the history before sending another bolus." Follow that advice. Do not simply send the bolus again.
 
 3. **Response Notification**: *Trio* sends a success or failure notification to *LoopFollow* via APNS
 
-4. **Upload to Nightscout**: The bolus is logged to Nightscout with:
-    - Amount delivered
-    - Timestamp
-    - Note indicating it was a remote command
+4. **Upload to Nightscout**: The bolus is uploaded to Nightscout like any other bolus.
 
 #### Safety Features
 
@@ -208,32 +287,36 @@ Trio calculates your current Insulin on Board and ensures the new bolus won't ex
 - Result: REJECTED (8 + 5 = 13 U, which exceeds 12 U limit)
 
 **Duplicate Bolus Prevention**
-Trio checks for recent boluses in the last 10 minutes. If a bolus greater than 20% of the requested amount was recently delivered, the remote command is rejected.
+Trio refuses the bolus if insulin adding up to 20% or more of the requested amount was delivered that the sender had not seen. See [Treatments the Sender Did Not Know About](#treatments-the-sender-did-not-know-about).
 
 **Example**:
 - Remote request: 5 U
-- Recent bolus (8 minutes ago): 4.5 U
+- A 4.5 U bolus was given on the Trio phone just after the command was sent
 - 20% of 5 U = 1 U
-- Since 4.5 U > 1 U, the request is REJECTED as a likely duplicate
+- Since 4.5 U is more than 1 U, the request is REJECTED
 
-**Purpose**: Prevents accidental double-dosing if LoopFollow doesn't immediately reflect a bolus you just delivered manually.
+**Purpose**: Prevents accidental double-dosing if LoopFollow doesn't yet show a bolus that was just delivered.
 
 **Time Window Validation**
-All remote commands include a timestamp. Trio rejects commands that are:
-- More than 10 minutes old (prevents replay attacks)
-- From the future (prevents clock manipulation)
+All remote commands include the time they were sent. Trio rejects commands that are:
+- More than 12 minutes old (prevents a delayed or replayed command from being carried out late)
+- Dated more than 2 minutes in the future (allows for small clock differences only)
 
 #### Error Messages
 
-If a remote bolus fails, you'll receive a notification explaining why:
+If a remote bolus fails, you'll receive a notification explaining why. The messages start with "Command rejected:".
 
-| Error | Meaning | Action |
+| Message contains | Meaning | Action |
 |-------|---------|--------|
-| "Bolus amount exceeds max bolus" | Requested bolus > Max Bolus setting | Reduce bolus amount or increase Max Bolus in settings |
-| "IOB would exceed max IOB" | Current IOB + bolus > Max IOB | Wait for IOB to decrease, or increase Max IOB |
-| "Recent bolus detected" | Similar bolus in last 10 minutes | Wait 10 minutes or verify this isn't a duplicate |
-| "APSManager unavailable" | Trio can't access pump | Check Trio app is running and pump is connected |
-| "Command too old" | Timestamp > 10 minutes ago | Check phone clocks are synchronized; resend command |
+| "exceeds the maximum allowed" | Requested bolus is larger than the Max Bolus setting | Check the amount. Max Bolus is a safety limit; discuss changes to it with the care team |
+| "would exceed max IOB" | Current IOB + bolus is above Max IOB | There is already a lot of active insulin. Review before deciding. Max IOB is a safety limit; discuss changes to it with the care team |
+| "current IOB is not available" | Trio does not know the current IOB | Check that Trio is looping on the Trio phone |
+| "was delivered after the command was sent (or after the newest treatment you had seen)" | Insulin was delivered that you had not seen | Refresh LoopFollow, check IOB and recent boluses, then decide again |
+| "has not been uploaded to Nightscout yet" | Trio has insulin that is not in Nightscout yet | Wait for the upload, refresh LoopFollow, then decide again |
+| "the message is too old" | The command was sent more than 12 minutes ago | Check both phones have the correct time and a data connection; decide again from current data |
+| "invalid future timestamp" | The clocks of the two phones differ by more than 2 minutes | Set both phones to automatic date and time |
+| "shared secret does not match" (shown as a note in Nightscout only, Trio cannot answer LoopFollow in this case) | The secrets in LoopFollow and Trio differ | Enter the same Shared Secret in both apps |
+| "Bolus may have been delivered" | The pump did not confirm the bolus | Check the history in Trio before sending another bolus |
 
 #### Use Cases
 
@@ -268,14 +351,13 @@ The Temp Target command allows you to set or cancel temporary glucose targets re
 #### What Happens When Trio Receives a Temp Target Command
 
 1. **Validation**: Trio checks that:
-    - Target value is provided and valid
-    - Duration is provided and greater than 0
+    - Target value is provided
+    - Duration is provided
 
 2. **Temp Target Creation**: Trio creates a temporary target with:
     - `targetTop` and `targetBottom` both set to the specified target
     - Duration in minutes
-    - Custom name indicating it's a remote target
-    - Marked as a "local" entry
+    - It replaces a temporary target that is already running
 
 3. **Storage**: The temp target is saved to Trio's temp target storage
 
@@ -293,20 +375,16 @@ The Temp Target command allows you to set or cancel temporary glucose targets re
 
 #### What Happens When Canceling
 
+If no temporary target is running, the command still answers with success, because nothing needs to be done.
+
 1. **Fetch Active Targets**: Trio retrieves all currently active temp targets
 2. **Create End Records**: For each active temp target, Trio creates a `TempTargetRunStored` record marking it as ended
 3. **Disable All**: All active temp targets are marked as disabled
 4. **Sync to Nightscout**: Changes are uploaded
 5. **UI Update**: Trio interface updates to show no active temp targets
 
-#### Common Temp Target Values
-
-| Target | Use Case |
-|--------|----------|
-| **80-100 mg/dL** | Before meals (tighter control) |
-| **110-120 mg/dL** | Sleeping/overnight (prevent lows) |
-| **140-160 mg/dL** | Exercise (prevent lows) |
-| **120-130 mg/dL** | After meals (less aggressive corrections) |
+!!! note "Which target to use"
+    Which temp target suits a situation (exercise, sleep, illness, before a meal) is different for each person. Agree the values you use with your care team. This page is not medical advice.
 
 !!! tip "Temp Targets and Algorithm Behavior"
     Temporary targets affect how Trio delivers insulin:
@@ -334,9 +412,9 @@ The Override command allows you to activate or cancel override presets remotely 
 Before using remote overrides, you must:
 
 1. **Create Override Presets** in Trio:
-    - Go to Trio Settings → Overrides
+    - Open the [Adjustments](../../../usage/interface.md#action-buttons) screen in Trio
     - Create and name your override presets (e.g., "Exercise", "Sick Day")
-    - Configure the percentage adjustments for each preset
+    - Configure each preset. See [Overrides](../../../usage/features/overrides.md)
 
 2. **Configure LoopFollow** with the exact preset names
 
@@ -351,7 +429,7 @@ Before using remote overrides, you must:
 
 1. **Validation**: Trio checks that:
     - Override name is provided and not empty
-    - Override name matches an existing preset (exact match, case-sensitive)
+    - Override name matches an existing preset (exact match, case-sensitive; spaces at the start or end of the name are ignored)
 
 2. **Fetch Presets**: Trio retrieves all override presets from storage
 
@@ -380,6 +458,8 @@ Before using remote overrides, you must:
 
 #### What Happens When Canceling
 
+If no override is running, the command still answers with success, because nothing needs to be done.
+
 1. **Fetch Active Overrides**: Trio retrieves all currently active overrides
 2. **Create End Records**: For each active override, Trio creates an `OverrideRunStored` record marking it as ended
 3. **Disable All**: All active overrides are marked as disabled
@@ -388,26 +468,9 @@ Before using remote overrides, you must:
 
 #### How Overrides Work
 
-Overrides modify your therapy settings by percentage:
+An override changes how much insulin Trio delivers for as long as it runs. What exactly changes depends on how the preset was set up in Trio on the Trio phone. A remote command can only start a preset as it is saved. It cannot change the preset's values.
 
-| Setting | Override Adjustment | Effect |
-|---------|---------------------|--------|
-| **Insulin Sensitivity (ISF)** | Percentage multiplier | 50% = half the insulin, 200% = double the insulin |
-| **Basal Rates** | Percentage multiplier | 150% = 1.5x normal basal |
-| **Carb Ratios** | Percentage multiplier | 75% = less insulin per carb |
-| **Target Glucose** | Override target value | Completely replaces normal target |
-
-**Example "Exercise" Override**:
-- ISF: 150% (more sensitive, less insulin)
-- Basal: 75% (reduced basal delivery)
-- CR: 120% (less insulin for carbs)
-- Target: 140 mg/dL (higher target to prevent lows)
-
-**Example "Sick Day" Override**:
-- ISF: 50% (more resistant, more insulin)
-- Basal: 150% (increased basal delivery)
-- CR: 80% (more insulin for carbs)
-- Target: 110 mg/dL (tighter control)
+Read [Overrides](../../../usage/features/overrides.md) to learn what an override changes, and set up and test each preset on the Trio phone before you use it remotely. Discuss the values of your presets with your care team.
 
 #### Override Preset Name Matching
 
@@ -418,7 +481,7 @@ Overrides modify your therapy settings by percentage:
     - Spacing matters: "Sick Day" ≠ "SickDay"
     - Spelling must be exact
 
-    If no match is found, the command will fail with an error message.
+    If no match is found, the command will fail with the message "Preset ... not found."
 
 #### Use Cases
 
@@ -441,10 +504,31 @@ Overrides modify your therapy settings by percentage:
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| "Override not found" | Name doesn't match any preset | Check spelling and capitalization in both Trio and LoopFollow |
-| "Failed to enable override" | Trio can't access storage | Restart Trio app and try again |
-| Override not taking effect | Override successfully activated but settings unchanged | Verify the override preset has non-zero percentage adjustments configured |
+| "Preset ... not found." | Name doesn't match any preset | Check spelling and capitalization in both Trio and LoopFollow |
+| "Could not save the change." | Trio could not save the override | Check Trio on the Trio phone and try again |
+| Override not taking effect | Override successfully activated but nothing seems to change | Check on the Trio phone how the preset is set up |
 
+
+### Therapy Profiles
+
+New in Trio v1.1.0: Trio accepts remote commands for [Therapy Profiles](../therapy/therapy-profiles.md). A Therapy Profile is a complete set of therapy settings that you can switch to. Trio accepts commands to:
+
+- **activate** (switch to) a profile,
+- **save** a new or changed profile,
+- **delete** a profile,
+- **save the scheduled switches** (the times at which Trio changes profile by itself).
+
+!!! danger "Therapy Profiles change insulin delivery"
+    A profile holds basal rates, carb ratios, insulin sensitivities and glucose targets. Changing or switching a profile remotely changes how much insulin Trio delivers from then on. Only do this with the agreement of the Trio user, and discuss changes to therapy settings with the care team.
+
+Trio protects these commands in addition to the [checks made on every command](#checks-trio-makes-on-every-command):
+
+- A command that switches, changes or deletes an existing profile, or saves the scheduled switches, must say which version of the profiles it was based on. If the profiles on the Trio phone were changed in the meantime, the command is rejected, so that a remote change cannot overwrite a newer change by mistake. Refresh *LoopFollow* and try again.
+- A profile command that Trio has already received once is rejected.
+
+Trio answers with the result, for example "Profile '...' activated", "Profile '...' saved" or "Scheduled switches saved".
+
+Whether and how you can send these commands depends on your version of *LoopFollow*. See the [LoopFollowDocs](https://loopfollowdocs.org/remote/remote-control-trio/).
 
 - - -
 
@@ -486,7 +570,7 @@ In addition to this step, you may need to force the profile (from Trio) to uploa
 
 If you were previously running the *Loop* app, take the actions in the [previous section](#stop-nightscout-access-from-the-loop-app) and then force the profile to update.
 
-To force a profile to update to *Nightscout*, go to the Trio app and toggle Allow Uploading to Nightscout off (disable) and then enable it again.
+To force a profile to update to *Nightscout*, go to the Trio app and toggle `Allow Uploading to Nightscout` off (disable) and then enable it again. In this section "profile" means the profile that Trio uploads to *Nightscout*. It also carries the information *LoopFollow* needs to reach the Trio phone.
 
 Once the user has toggled "Allow Uploading to Nightscout", *LoopFollow* needs to be refreshed (pull down glucose value to refresh) or re-started in order to fetch the correct information. *LoopFollow* will refresh eventually, but most users are impatient.
 
