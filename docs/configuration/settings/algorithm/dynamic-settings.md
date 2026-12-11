@@ -1,5 +1,14 @@
 # Dynamic Settings
 
+These settings are found in **Settings > Algorithm > Dynamic Settings**. The screen has one picker called **Dynamic ISF** with three options: **Disabled** (the default), **Logarithmic** and **Sigmoid**. The other settings on this page only appear after you choose Logarithmic or Sigmoid.
+
+!!! info "When Dynamic ISF is not available or not used"
+    - Trio needs enough Total Daily Dose (TDD) history before the **Dynamic ISF** picker can be used. Until then the picker is greyed out and Trio shows "Trio does not have enough closed-loop data to enable Dynamic ISF. This data collection can take up to 7 days." Trio checks the last 7 days and needs about 85% of that time covered by TDD data.
+    - If Dynamic ISF is turned on but the TDD history later becomes insufficient (for example after a long break from Trio), Trio does not use Dynamic ISF for those loop cycles and uses [Autosens](./autosens.md#autosens) instead.
+    - Dynamic ISF is not used if [Autosens Max](./autosens.md#autosens-max) and [Autosens Min](./autosens.md#autosens-min) are set to the same value.
+    - Dynamic ISF is not used while the [Dosing Mode](../closed-loop.md#dosing-modes) is set to **Basal Testing**.
+    - Dynamic Settings are not part of a [Therapy Profile](../therapy/therapy-profiles.md). They stay the same whichever profile is active.
+
 ## Dynamic ISF: Logarithmic
 **Default:** _Disabled_
 
@@ -17,17 +26,21 @@ Activating this feature allows Trio to calculate your [Sensitivity Ratio](./auto
 Below is the formula used for calculating the Sensitivity Ratio using Logarithmic Dynamic ISF for mg/dL:
 
 $$
-Sensitivity\ Ratio = ProfileISF \times AF \times TDD \times \ln{}\left(\frac{\left(\frac{Glucose}{Peak}\right)+1}{1800}\right)
+Sensitivity\ Ratio = \frac{ProfileISF \times AF \times TDD \times \ln{}\left(\frac{Glucose}{Insulin\ Factor}+1\right)}{1800}
 $$
 
 Here is that same formula adjusted for mmol/L:
 
 $$
-Sensitivity\ Ratio = ProfileISF \times AF \times TDD \times \ln{}\left(\frac{\left(\frac{Glucose}{0.0555 \times Peak}\right)+1}{100}\right)
+Sensitivity\ Ratio = \frac{ProfileISF \times AF \times TDD \times \ln{}\left(\frac{Glucose}{0.0555 \times Insulin\ Factor}+1\right)}{100}
 $$
 
 !!! info
-    This formula considers your profile ISF, current glucose, total daily dose (TDD over the last 24 hours), insulin peak effect (Peak), and Adjustment Factor (AF) that allows for user tuning of Dynamic ISF.
+    This formula considers your profile ISF (after any active Override is applied), current glucose, total daily dose (TDD, see [Weighted Average of TDD](#weighted-average-of-tdd)), an Insulin Factor based on your insulin's peak time, and Adjustment Factor (AF) that allows for user tuning of Dynamic ISF.
+
+    The Insulin Factor is 55 for Rapid-Acting insulin and 70 for Ultra-Rapid insulin. If [Use Custom Peak Time](./additionals.md#use-custom-peak-time) is turned on, it is 120 minus your Insulin Peak Time.
+
+    The result is always limited to the range between your [Autosens Min](./autosens.md#autosens-min) and [Autosens Max](./autosens.md#autosens-max).
 
 After the Sensitivity Ratio is calculated, your Calculated Sensitivity is then determined by using the same formula as [Autosens](./autosens.md#calculated-sensitivity):
 
@@ -59,7 +72,9 @@ When using the Sigmoid Formula, Total Daily Dose (TDD) has much less of an impac
 
 ## Adjustment Factor (Logarithmic)
 **Default:** _80%_  
-**Setting Limits:** _30%-150%_
+**Setting Limits:** _30%-300%_
+
+In the app, this setting is labeled **Adjustment Factor (AF)**. It is only shown when Dynamic ISF is set to Logarithmic.
 
 Adjustment Factor (AF) allows you to control how quickly and effectively Dynamic ISF responds to changes in glucose levels.
 
@@ -80,6 +95,8 @@ Adjusting this value shifts and steepens the curve of logarithmic Dynamic ISF. I
 ## Sigmoid Adjustment Factor
 **Default:** _50%_  
 **Setting Limits:** _10%-200%_
+
+This setting is only shown when Dynamic ISF is set to Sigmoid.
 
 The Sigmoid Adjustment Factor (AF) allows you to control the rate in which Trio responds to changes in insulin sensitivity and adjusts at which glucose value you will reach your Autosens Max and Min limits.
 
@@ -102,7 +119,7 @@ At the default setting, Trio weights your TDD used with 35% of your last 24 hour
 
 - Set at **100%** = TDD is composed of 100% the last 24 hours of TDD data + 0% the last 10 days of TDD data
 - Set at **35%** (default) = TDD is composed of 35% the last 24 hours of TDD data + 65% the last 10 days of TDD data
-- Set at **0%** = TDD is composed of 0% the last 24 hours of TDD data + 100% the last 10 days of TDD data
+- The lowest value you can select is **5%** = TDD is composed of 5% the last 24 hours of TDD data + 95% the last 10 days of TDD data
 
 ??? question "Bill has a TDD of 55 U over the last 24 hours. He has had a TDD of 48 U over the last 10 days. His `Weighted Average of TDD` is set at 35%. What TDD is used to calculate his Sensitivity Ratio?"
     
@@ -141,15 +158,22 @@ As you increase the default to a higher number, the adjusted basal rates will be
 ## Adjust Basal
 **Default:** _OFF_
 
-Adjust Basal replaces the sensitivity-based formula normally used by Trio for adjusting your basal rates with a new formula based on your total daily insulin use (TDD). Use this if the current Trio adjustments of basal rates are not adequate.
+Adjust Basal lets Trio adjust your basal rates while Dynamic ISF is active, using a formula based on your total daily insulin use (TDD). Use this if the current Trio adjustments of basal rates are not adequate.
+
+This setting only appears, and only has an effect, when Dynamic ISF is set to Logarithmic or Sigmoid.
 
 Turn this setting on to give basal adjustments more agility. Keep this setting off if your basal needs are not highly variable.
 
 **Calculation used if this setting is OFF:**
 
+While Dynamic ISF is active, the Sensitivity Ratio is used to adjust your ISF only. Your basal rate is not adjusted for sensitivity:
+
 $$
-New\ Basal\ Rate = Current\ Basal\ Rate \times Sensitivity\ Ratio
+New\ Basal\ Rate = Current\ Basal\ Rate
 $$
+
+!!! note
+    This is different from [Autosens](./autosens.md#autosens) (Dynamic ISF disabled), where your basal rate is multiplied by the Sensitivity Ratio. In both cases, an active Override percentage is also applied to your basal rate.
 
 **Calculation used if this setting is ON:**
 
@@ -162,6 +186,8 @@ New\ Basal\ Rate = Current\ Basal\ Rate \times Adjust\ Basal\ Ratio
 $$
 
 See [Weighted Average of TDD](#weighted-average-of-tdd) setting to understand how this variable is calculated.
+
+The Adjust Basal Ratio is limited to the range between your [Autosens Min](./autosens.md#autosens-min) and [Autosens Max](./autosens.md#autosens-max), and is rounded to two decimal places.
 
 ??? question "Bill's TDD has been 55 U over the last 24 hours, and his 10-day average is 48 U. He has set his `Weighted average of TDD` in preferences to 35%. His current profile basal rate is 1.0 U/h. What will his new basal rate be with `Adjust Basal` turned ON?"
     

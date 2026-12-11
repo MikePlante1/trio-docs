@@ -3,6 +3,9 @@
 !!! danger "**Read This Before Proceeding**"
     This settings in this section typically do not require **_any_** modifications. Do not alter them without a solid understanding of what you are changing and the full impact it will have on the algorithm.
 
+!!! info
+    These settings are not part of a [Therapy Profile](../therapy/therapy-profiles.md). They stay the same whichever profile is active.
+
 ## Max Daily Safety Multiplier
 **Default:** _300%_  
 **Setting Limits:** _100%-500%_
@@ -56,6 +59,8 @@ Typically, this setting does not need to be adjusted. The one common case for ad
 **Default:** _Determined By Insulin Selection_  
 **Setting Limits:** _35-120 min_
 
+The picker allows 35 to 120 minutes, but the algorithm only uses values inside the permitted range for your insulin type (shown below). A value outside that range is replaced by the nearest permitted value.
+
 The default settings are determined by your insulin selection:  
     - Rapid-Acting (Humalog, Novolog/Novorapid, Apidra)
         - Default: 75 minutes
@@ -88,10 +93,10 @@ Enabling this setting allows Trio to resume your pump after a _manual_ zero temp
 ## Suspend Zeros IOB
 **Default:** _ON_
 
-This is defaulted to on because it resets any active temporary basal rate to a 0 U/hr temp basal rate when you suspend your pump, either on the pump with Medtronic or on the pump screen with Omnipod. This setting ensures no undelivered temp basal insulin is recorded while insulin delivery is suspended on the pump.
+!!! info "No longer shown in the app"
+    In Trio v1.1.0 this setting does not appear on the Additionals screen, so it cannot be changed in the app. It remains ON by default. The description below is kept for reference.
 
-!!! info
-    This setting will be removed from Trio in the near future
+This is defaulted to on because it resets any active temporary basal rate to a 0 U/hr temp basal rate when you suspend your pump, either on the pump with Medtronic or on the pump screen with Omnipod. This setting ensures no undelivered temp basal insulin is recorded while insulin delivery is suspended on the pump.
 
 - - -
 
@@ -138,7 +143,7 @@ The minimum minutes since the last SMB or manual bolus that an automated SMB wil
 - - -
 
 ## Min 5m Carb Impact
-**Default:** _5 mg/dL_  
+**Default:** _8 mg/dL_ (_0.4 mmol/L_)  
 **Setting Limits:** _1-20 mg/dL_
 
 This setting is used only when carb absorption isn't reflected in glucose data.
@@ -169,13 +174,19 @@ At the default of 100%, all unabsorbed carbs will remain in reserve until glucos
 
 In combination with the previous setting, Trio will limit the number of carbs that can remain in reserve for future carb absorption. This setting is the maximum grams of carbs that can be held over the 4 hours following a meal entry.
 
+!!! note
+    The picker allows values up to 200 g, but the algorithm never uses more than 90 g. Setting this higher than 90 g has no additional effect.
+
 - - -
 
 ## Noisy CGM Target Increase
 **Default:** _130%_  
 **Setting Limits:** _100%-200%_
 
-This setting raises your glucose target by this percent of your current target glucose when CGM readings are fluctuating widely.
+This setting is designed to raise your glucose target to this percent of your current target glucose when CGM readings are fluctuating widely.
+
+!!! warning "Currently has no effect"
+    In Trio v1.1.0, the algorithm does not apply this target increase, because Trio does not pass a CGM noise level to this part of the calculation. Changing this setting does not currently change your target or your insulin dosing. Do not rely on it to protect you during periods of jumpy CGM readings. The description and example below show how the setting is designed to work.
 
 This helps reduce the risk of incorrect insulin dosing based on inaccurate sensor data, ensuring safer insulin adjustments during periods of poor CGM accuracy.
 

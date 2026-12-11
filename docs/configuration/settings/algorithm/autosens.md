@@ -23,7 +23,13 @@ There are 3 options for you to select from for how your Sensitivity Ratio is cal
 - [Sigmoid Dynamic ISF](./dynamic-settings.md#dynamic-isf-sigmoid): Adjusts your Sensitivity Ratio based on how far above or below target your current glucose reading is.
 
 !!! note
+    When either Dynamic ISF option is active, the Sensitivity Ratio adjusts your ISF but not your basal rates, unless [Adjust Basal](./dynamic-settings.md#adjust-basal) is turned on.
+
+!!! note
     All 3 options are limited by your [Autosens Max](#autosens-max) and [Autosens Min](#autosens-min) settings. These settings prevent over-adjusting.
+
+!!! info "Basal Testing dosing mode"
+    While the [Dosing Mode](../closed-loop.md#dosing-modes) is set to **Basal Testing**, Trio holds the Sensitivity Ratio at 100% and ignores the settings on this screen. The Autosens screen shows a note when this is the case. Your saved settings are not changed.
 
 ### Autosens
 Auto-sensitivity (Autosens) adjusts insulin delivery based on how sensitive or resistant you are to insulin at the time of the current loop cycle by analyzing past data to keep glucose levels stable.  
@@ -86,7 +92,7 @@ Autosens Max sets the maximum Sensitivity Ratio used by Autosens, Logarithmic Dy
 
 !!! tip
 
-    Increasing this value allows automatic adjustments of basal rates to be higher, ISF to be lower, and CR (if enabled) to be lower.
+    Increasing this value allows automatic adjustments of basal rates to be higher and ISF to be lower.
 
 - - -
 
@@ -98,13 +104,13 @@ Autosens Min sets the minimum Sensitivity Ratio used by Autosens, Logarithmic Dy
 
 !!! tip
 
-    Decreasing this value allows automatic adjustments of basal rates to be lower, ISF to be higher, and CR (if enabled) to be higher.
+    Decreasing this value allows automatic adjustments of basal rates to be lower and ISF to be higher.
 
 - - -
 
 ## Rewind Resets Autosens
 **Default:** *ON*  
-**_This setting applies to Medtronic Users only_**
+**_This setting applies to Medtronic and Dana users only_**
 
 This feature resets the Sensitivity Ratio to neutral when you rewind your pump on the assumption that this corresponds to a site change.
 

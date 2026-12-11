@@ -17,6 +17,12 @@
 
     All of the SMB options listed below are **_inclusive_**, not exclusive. This means that if more than one option is enabled, only _one_ of those options needs to apply in order for SMBs to be utilized.
 
+!!! info "When SMBs are not delivered, whatever these settings say"
+    - The [Dosing Mode](../closed-loop.md#dosing-modes) comes first. In Open Loop, nothing is sent to your pump. In Basal Testing, Trio gives no SMBs. In Low Glucose Suspend, Trio acts as if Max IOB is 0, so SMBs cannot raise your Insulin on Board (IOB) above 0.
+    - An active [Override](../../../usage/features/overrides.md) can turn SMBs off, either for the whole Override or for certain hours of the day.
+    - SMBs are not given when your glucose is at or below your safety threshold, or when Trio forecasts that it will fall below it.
+    - SMB settings are not part of a [Therapy Profile](../therapy/therapy-profiles.md). They stay the same whichever profile is active.
+
 - - -
 ## Enable SMB Always
 **Default:** _OFF_  
@@ -52,6 +58,9 @@ Enabling this feature allows Trio to deliver insulin required using SMBs at time
 **Default:** _OFF_  
 Enabling this feature allows Trio to deliver insulin required using SMBs for **6 hours** after any carb entry, regardless of whether there are active carbs on board (COB).  
 
+!!! note
+    The 6 hours is the default value of the [Max Meal Absorption Time](../features/meal-settings.md#max-meal-absorption-time) setting (allowed range 4 to 10 hours). If you have changed that setting, SMBs are allowed for that many hours after a carb entry instead.
+
 !!! tip
 
     Carbs do not digest at the same rate. Allowing SMBs for the 6 hours after entering a meal will help Trio counter those carbs faster.
@@ -60,16 +69,17 @@ Enabling this feature allows Trio to deliver insulin required using SMBs for **6
 
 ## Enable SMB with High Glucose
 **Default:** _OFF_  
-Enabling this feature allows Trio to deliver insulin required using SMBs when your glucose reading is above the value set as your 'High Glucose Target'. This additional setting will appear when you enable this feature.  
+Enabling this feature allows Trio to deliver insulin required using SMBs when your glucose reading is at or above the value set as your 'High Glucose Target'. This additional setting will appear when you enable this feature.  
 
 ### High Glucose Target
 **Default:** _110 mg/dL_ | _6.1 mmol/L_  
-If 'Enable SMB with High BG' is enabled, SMBs will be allowed if your glucose is above this value.  
+**Setting Limits:** _70-200 mg/dL_ | _3.9-11.1 mmol/L_  
+If 'Enable SMB with High Glucose' is enabled, SMBs will be allowed if your glucose is at or above this value.  
 
 !!! warning "**Important**"
 
-    - This setting was often misunderstood. It was never a restriction on SMBs. To help clarify it's purpose for users, it has moved under the only setting it applies to, `Enable SMB with High BG`. 
-    - Its only function is to allow SMBs if glucose is above this number and `Enable SMB with High BG` is turned ON.
+    - This setting was often misunderstood. It was never a restriction on SMBs. To help clarify it's purpose for users, it has moved under the only setting it applies to, `Enable SMB with High Glucose`. 
+    - Its only function is to allow SMBs if glucose is at or above this number and `Enable SMB with High Glucose` is turned ON.
     - **It will not _prevent_ SMBs or UAMs below this number if other SMB settings are turned ON.**
 
 - - -
@@ -108,9 +118,13 @@ The size of UAMs is limited by [Max UAM Basal Minutes](#max-uam-basal-minutes)
 
 ## Max SMB Basal Minutes
 **Default:** _30 minutes_  
-**Setting Limits:** _30-180 minutes_
+**Setting Limits:** _15-180 minutes_ (in steps of 5 minutes)
 
 If any of the SMB options are enabled, this limit will apply to all SMBs except UAM SMBs. This is a limit on the size of a single SMB. One SMB can only be as large as this many minutes of your current profile basal rate.  
+
+!!! note
+    - Trio uses this limit when your Insulin on Board (IOB) is not more than the insulin needed for your Carbs on Board (COB). When your IOB is higher than that, Trio uses [Max UAM Basal Minutes](#max-uam-basal-minutes) instead.
+    - If an [Override](../../../usage/features/overrides.md) is active, its percentage is also applied to the basal rate used in this formula. An Override can also set its own Max SMB Basal Minutes and Max UAM Basal Minutes, which replace these settings while it is active.
 
 To calculate the maximum SMB allowed based on this setting, use the following formula:  
 
@@ -156,9 +170,9 @@ $$
 
 ## Max UAM Basal Minutes
 **Default:** _30 minutes_  
-**Setting Limits:** _30-180 minutes_
+**Setting Limits:** _15-180 minutes_ (in steps of 5 minutes)
 
-If UAM is enabled, this setting limits the size of each UAM SMB. One UAM SMB can only be as large as this many minutes of your current profile basal rate.  
+This setting limits the size of each SMB that Trio gives when your Insulin on Board (IOB) is already higher than the insulin needed for your Carbs on Board (COB). This is typically the case when Trio is responding to an unannounced meal (UAM). One UAM SMB can only be as large as this many minutes of your current profile basal rate.  
 
 To calculate the maximum UAM allowed based on this setting, use the following formula:  
 
@@ -180,7 +194,9 @@ $$
 **Default:** _20%_  
 **Setting Limits:** _10%-40%_
 
-This safety limiter looks at the difference between your last two blood glucose readings. If the difference is above this percent, Trio suspects them to be incorrect and will suspend all SMB delivery accordingly (including UAM). You can adjust the amount of change that should be allowed before SMBs are delivered.  
+This safety limiter looks at how fast your glucose has been changing. It takes the largest of three values: the change since the previous reading, and the average 5-minute change over roughly the last 15 minutes and the last 40 minutes. If that change is above this percent of your **current** glucose reading, Trio suspects the readings to be incorrect and will suspend all SMB delivery accordingly (including UAM). You can adjust the amount of change that should be allowed before SMBs are delivered.  
+
+The algorithm never uses a value higher than 40% for this setting.
 
 ??? question "Bill's last CGM reading was 90 mg/dL. The very next reading is 115 mg/dL. Will Bill receive the insulin needed as an SMB?"
     
@@ -188,7 +204,7 @@ This safety limiter looks at the difference between your last two blood glucose 
         Rise Percentage:
         
         $$
-        \frac{Current\ Glucose - Previous\ Glucose}{Previous\ Glucose}
+        \frac{Current\ Glucose - Previous\ Glucose}{Current\ Glucose}
         $$
         
         Compare to Max Allowed Glucose Rise for SMB
@@ -203,21 +219,21 @@ This safety limiter looks at the difference between your last two blood glucose 
     ??? note "Calculate if an SMB will be used:"
     
         $$
-        \frac{115-90}{90} =
+        \frac{115-90}{115} =
         $$
         
         $$
-        \frac{25}{90} =
+        \frac{25}{115} =
         $$
         
         $$
-        +0.28\ or\ +28\%
+        +0.22\ or\ +22\%
         $$
 
-        His rise, or increase in glucose, is an increase of **_28%_**
+        His rise, or increase in glucose, is **_22%_** of his current glucose reading
 
         $$
-        28\%\gt 20\% = No\ \mathit{SM}\mathit{B}s
+        22\%\gt 20\% = No\ \mathit{SM}\mathit{B}s
         $$
     
     ??? success "Answer"
@@ -245,10 +261,14 @@ If you've made it to the bottom row, it checks all those conditions, and if none
 
 ### Here is the order of settings Trio uses when deciding whether to enable or disable SMBs:
 
+- Disable if the active Override turns SMBs off (always, or for the current hour of the day)
 - Disable when a High Temptarget is set (unless "Allow SMB with High Temp Target" is enabled)
 - Enable if "Enable SMB Always" is set (unless disabled for "High Temp Target")
-- Enable while there are COB
-- Enable for a full 6 hours after any carb entry
-- Enable if a Low Temp Target is set
+- Enable while there are COB (if "Enable SMB with COB" is on)
+- Enable for a full 6 hours (your Max Meal Absorption Time) after any carb entry (if "Enable SMB After Carbs" is on)
+- Enable if a Low Temp Target is set (if "Enable SMB with TempTarget" is on)
+- Enable if glucose is at or above the High Glucose Target (if "Enable SMB with High Glucose" is on)
+
+Even when SMBs are enabled by this list, Trio will not give an SMB in a loop cycle where your glucose is at or below your safety threshold, where the forecast falls below it, or where the [Max Allowed Glucose Rise for SMB](#max-allowed-glucose-rise-for-smb) check fails.
 
 

@@ -2,6 +2,14 @@
 
 ![Trio Logo](../../../assets/images/trio-logo.png){ .skip-lightbox width="75" align="left" } Welcome to the Algorithm Settings homepage! Here you'll find information on the settings that influence the algorithm that runs Trio.
 
+In the app, these settings are found under **Settings > Algorithm**.
+
+!!! info "Good to know"
+    - Algorithm settings are not part of a [Therapy Profile](../therapy/therapy-profiles.md). They stay the same whichever profile is active.
+    - The [Dosing Mode](../closed-loop.md#dosing-modes) decides how much of the algorithm's decision is sent to your pump. Some modes temporarily ignore some of these settings without changing what you saved.
+    - Trio does not include Autotune. The algorithm does not rewrite the basal rates, ISF or carb ratios you saved. The adjustments described in this section are temporary and are recalculated every loop cycle.
+    - These pages explain how the settings work. They are not medical advice. Discuss changes with your care team.
+
 - - -
 
 Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome-solid-magnifying-glass:, or the menu below to find the section you are looking for.

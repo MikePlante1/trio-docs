@@ -5,6 +5,9 @@
     - The blue line in these images shows what ISF is used (Y-axis) when your glucose is at a certain value (X-Axis). Each point on the graph (X,Y) means at a glucose of "X", an ISF of "Y" is used.
     - The orange shaded area is what portions of that blue line Trio is allowed to use. The lower orange line is the ISF determined by your Autosens Maximum and the upper orange line is the ISF determined by your Autosens Minimum. Trio cannot use any values outside of the orange shaded area.
 
+!!! note
+    Dynamic ISF settings are not part of a [Therapy Profile](../../configuration/settings/therapy/therapy-profiles.md). When you switch profiles, your Dynamic ISF settings stay the same, but the profile ISF and target glucose that feed into the calculations below come from the newly active profile.
+
 ## Logarithmic Dynamic ISF
 
 If you've spent any time in the [Desmos Graphs](../../configuration/settings/algorithm/dynamic-settings.md#logarithmic-desmos-graphs), you may have noticed certain adjustments do not have the impact you'd expect. Below are a few that you should know about:
@@ -59,12 +62,16 @@ Overrides change your profile settings before they are sent to the Oref algorith
 
 ### Using Temp Targets With Logarithmic Dynamic ISF
 
-When you utilize a Temp Target AND have [Target Behavior](../../configuration/settings/algorithm/target-behavior.md) settings enabled, this will disable Logarithmic Dynamic ISF and utilize a [new formula](../../configuration/settings/algorithm/target-behavior.md#half-basal-exercise-target) for your sensitivity ratio.
+When you utilize a Temp Target AND have the matching [Target Behavior](../../configuration/settings/algorithm/target-behavior.md) setting enabled (High Temp Target Raises Sensitivity for a target above 100 mg/dL (5.5 mmol/L), Low Temp Target Lowers Sensitivity for a target below it), Trio does not use the Logarithmic Dynamic ISF result for your sensitivity ratio. It utilizes a [different formula](../../configuration/settings/algorithm/target-behavior.md#half-basal-exercise-target) instead.
 
 !!! tip "Temp Targets Tips"
-    - Worth noting that your Autosens Maximum and Autosens Minimum are still respected when this is utilized.
+    - Your Autosens Maximum is still respected when this is utilized. If a low Temp Target would adjust your Sensitivity Ratio to 133%, but your Autosens Maximum is 120%, the Autosens Maximum will be used.
     
-    - If setting a Temp Target adjusts your Sensitivity Ratio to 60%, but your Autosens Minimum is 70%, the Autosens Minimum will be used.
+    - Your Autosens Minimum is **not** applied to this formula. If setting a high Temp Target adjusts your Sensitivity Ratio to 60% and your Autosens Minimum is 70%, a Sensitivity Ratio of 60% is used.
+
+    - While Dynamic ISF is active, this Sensitivity Ratio changes the ISF Trio uses. It does not scale your basal rate.
+
+    - With a low Temp Target, Low Temp Target Lowers Sensitivity enabled, and your glucose at or above that target: if the Temp Target ratio is lower than your Dynamic ISF ratio, Trio instead uses your Dynamic ISF ratio multiplied by 100 mg/dL and divided by the Temp Target (limited by Autosens Maximum).
     
 ### Using Both Overrides and Temp Targets with Logarithmic Dynamic ISF
 
