@@ -95,7 +95,7 @@ When Trio listens to the Dexcom app, calibrate in the Dexcom app.
 
 #### Read on Apple Watch
 
-When a paired Apple Watch has the Trio watch app installed, the settings screen shows a "Read on Apple Watch" switch. When it is on, the watch connects to the transmitter on its own Bluetooth channel and keeps getting readings when your phone is out of range. The watch only reads glucose. You start, stop, and calibrate sessions on the phone. Read the on-screen warning before you tap "Turn On": depending on the channel the watch uses, a Dexcom receiver or a pump that gets glucose from the same transmitter can lose its connection and get no readings.
+When a paired Apple Watch has the Trio watch app installed, the settings screen shows a "Read on Apple Watch" switch. When it is on, the watch connects to the transmitter on its own Bluetooth channel and keeps getting readings when your phone is out of range. The watch only reads glucose. You start, stop, and calibrate sessions on the phone. Read the on-screen warning before you tap "Turn On": depending on the channel the watch uses, a Dexcom receiver or a pump that gets glucose from the same transmitter can lose its connection and get no readings. Readings the watch takes itself are **not** sent to Trio on the iPhone, and Trio does not dose from them. See [Read on Apple Watch](smart-watch.md#read-on-apple-watch).
 
 - - -
 
@@ -174,7 +174,7 @@ From `Settings` > `Devices` > `Continuous Glucose Monitor` in direct mode:
     G7, ONE+, and Stelo sensors are factory calibrated and do not need calibrating. In direct mode, Trio offers calibration with a blood glucose meter, but only calibrate when glucose is steady, the sensor is more than a day old, and a small difference has lasted for hours and been confirmed with more than one fingerstick. A large difference is a reason for caution, not for calibrating. If it does not go away, replace the sensor. Read Trio's on-screen guidance before you calibrate.
 
 !!! info "Read on Apple Watch"
-    When a paired Apple Watch has the Trio watch app installed, the CGM settings screen can show a "Read on Apple Watch" switch. The watch then reads the sensor itself, so readings continue on the watch when your phone is not nearby. The watch uses the sensor's watch connection, so the Dexcom watch app cannot read the sensor at the same time. If Trio reads through the Dexcom app (Option B), you also enter the sensor's 4-digit pairing code here.
+    When a paired Apple Watch has the Trio watch app installed, the CGM settings screen can show a "Read on Apple Watch" switch. The watch then reads the sensor itself, so readings continue on the watch when your phone is not nearby. The watch uses the sensor's watch connection, so the Dexcom watch app cannot read the sensor at the same time. If Trio reads through the Dexcom app (Option B), you also enter the sensor's 4-digit pairing code here. Readings the watch takes itself are **not** sent to Trio on the iPhone, and Trio does not dose from them. See [Read on Apple Watch](smart-watch.md#read-on-apple-watch).
 
 !!! info "Sensor Issue"
     If the sensor reports a temporary problem, Trio shows "Sensor Issue" and receives no glucose readings. Readings usually come back on their own, which can take up to 3 hours, and you do not need to remove the sensor. Use a blood glucose meter for treatment decisions until they do.
