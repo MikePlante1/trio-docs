@@ -6,6 +6,8 @@
 
 Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome-solid-magnifying-glass:, or the menu below to find the section you are looking for.
 
+In the app, these settings are found under **Settings > Features**. **Bolus Calculator** and **Meal Settings** are inside **Settings > Features > Treatments**.
+
 <div class="grid cards" markdown>
 
 -   __[Bolus Calculator](bolus-calculator.md)__
@@ -36,12 +38,18 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 
     - - -
     
-    Personalize the User Interface with a variety of options and preferences
+    Personalize the appearance, the home screen chart and the statistics display
     
 -   __[App Icons](app-icons.md)__
 
     - - -
     
-    Change the Trio app icon
+    Change the Trio app icon, including the Liquid Glass icon
+
+-   __[App Diagnostics](app-diagnostics.md)__
+
+    - - -
+    
+    Choose whether Trio shares anonymized crash reports
     
 </div>

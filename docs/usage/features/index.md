@@ -26,7 +26,7 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 
     - - -
  
-    A detailed look at Trio's Statistics interface
+    A detailed look at Trio's Statistics interface, including the Glycemia Risk Index and PDF export
 
 -   __[Bolus Calculator](bolus-calculator.md)__
 
@@ -39,5 +39,11 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
     - - -
  
     A series of tips, tricks, and best practices for using Dynamic ISF in Trio
+
+-   __[Therapy Profiles](../../configuration/settings/therapy/therapy-profiles.md)__
+
+    - - -
+ 
+    Save and switch between named sets of therapy settings
     
 </div>

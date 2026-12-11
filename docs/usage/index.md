@@ -26,6 +26,6 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 
     - - -
  
-    Information on Overrides, Temp Targets, Statistics, Bolus Calculator, and Using Dynamic ISF
+    Information on Overrides, Temp Targets, Statistics, Bolus Calculator, Using Dynamic ISF, and Therapy Profiles
     
 </div>
