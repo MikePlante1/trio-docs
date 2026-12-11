@@ -13,6 +13,9 @@ Trio starts in **Open Loop**. This means Trio cannot make adjustments autonomous
 
 Tap the question mark next to the picker to read a description of every mode in the app.
 
+![Dosing Mode picker](../img/closeLoop.png){ width="400px" }
+{align=center}
+
 Every mode still needs an active CGM sensor session and a connected pump.
 
 ## Dosing Modes

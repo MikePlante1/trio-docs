@@ -389,9 +389,11 @@ These cannot be completed until you've finished onboarding, but _must_ be comple
 !!! warning
     Trio works best as a closed loop system. If you need to test your settings or are concerned about trying a new algorithm, it's best to close the loop and follow the configuration instructions [here](settings/closed-loop.md#want-to-stay-in-open-loop).
 
-Closed loop functionality is turned **OFF** by default. This means Trio cannot make any adjustments automatically. The system relies solely on you to make any adjustments while Closed Loop is **OFF**. You can control your pump and manually bolus with the Trio app, but nothing can be done without your approval. This is often referred to as running in open loop. You will ***not receive any Trio-initiated protection from lows or highs while in open loop***.
+Trio starts in the **Open Loop** Dosing Mode. This means Trio cannot make any adjustments automatically. The system relies solely on you to make any adjustments while in Open Loop. You can control your pump and manually bolus with the Trio app, but nothing can be done without your approval. You will ***not receive any Trio-initiated protection from lows or highs while in open loop***.
 
-![Enable Closed loop](img/closeLoop.png){ width="500px" }  
+To close the loop, open the Trio **Settings** screen, find **Automated Insulin Delivery**, tap **Dosing Mode** and choose **Closed Loop**. The picker is greyed out until you have added a CGM and a pump. Trio also offers two limited modes, **Low Glucose Suspend** and **Basal Testing**. See [Dosing Modes](settings/closed-loop.md#dosing-modes).
+
+![Dosing Mode picker](img/closeLoop.png){ width="400px" }  
 [More on closing the loop](settings/closed-loop.md)
 {align=center}
 

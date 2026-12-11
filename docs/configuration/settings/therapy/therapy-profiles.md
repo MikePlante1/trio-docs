@@ -268,7 +268,7 @@ When you set up Trio for the first time and import your settings from Nightscout
 
 ### Remote Control
 
-If [Remote Control](../features/remote-control.md) is turned on, a caregiver app that supports Trio's profile commands can activate, save and delete profiles and change the scheduled switches. A remote change goes through the same checks as a change made in Trio. A remote switch also needs the pump to accept the basal rates.
+If [Remote Control](../features/remote-control.md) is turned on, a caregiver app that supports Trio's profile commands can activate, save and delete profiles and change the scheduled switches. A remote change goes through the same checks as a change made in Trio. A remote switch also needs the pump to accept the basal rates. See [Remote Control: Therapy Profiles](../features/remote-control.md#therapy-profiles).
 
 ### Apple Watch and Shortcuts
 

@@ -31,6 +31,9 @@ If a calculated amount exceeds this limit, the suggested and/or delivered amount
 !!! tip
     You can still manually bolus above this limit, but the suggested bolus amount will never exceed this in the bolus calculator
 
+!!! note "Dosing Modes"
+    In the **Low Glucose Suspend** and **Basal Testing** [Dosing Modes](../closed-loop.md#dosing-modes), Trio acts as if Max IOB is 0. Your saved Max IOB setting does not change.
+
 
 - - -
 
@@ -42,6 +45,8 @@ If a calculated amount exceeds this limit, the suggested and/or delivered amount
 This is the maximum bolus allowed to be delivered at one time. This only limits manual boluses. It does not limit SMBs.
 
 If you attempt to request a bolus larger than this, the bolus will not be accepted or proceed. So if your max bolus is set to 5U but you enter a 6U bolus, the "Enact Bolus" button will instead display the warning "Max Bolus of 5 U Exceeded". You will be unable to proceed until you lower your bolus to within this limit.
+
+Max Bolus also limits boluses from the Apple Watch, Shortcuts and Remote Control. Insulin you log as **External Insulin** (given outside Trio) can be at most 3 times your Max Bolus per entry.
 
 ![Exceed Max Bolus](img/exceed_max_bolus.png){ width="600px"  }
 {align=center}
@@ -77,6 +82,8 @@ The [Basal Rates](basal-rates.md) editor only offers rates up to this value.
 **Setting Limits:** _0-300 g, in steps of 5 g_  
 
 This setting defines the maximum amount of Carbs On Board (COB) allowed at any given time for Trio to use in dosing calculations. If more carbs are entered than allowed by this limit, Trio will cap the current COB in calculations to this Max COB setting and remain at this max until all remaining carbs have shown to be absorbed or 6 hours has passed, whichever comes first.
+
+Max COB also caps the carbs the [bolus calculator](../../../usage/features/bolus-calculator.md) uses.
 
 For example, if Max COB is 120g and you enter a meal containing 150g of carb, your COB will remain at 120g until the remaining 30g have replaced absorbed carbs.
 

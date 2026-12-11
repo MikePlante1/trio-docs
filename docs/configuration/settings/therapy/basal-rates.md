@@ -30,6 +30,9 @@ If your current basal rates are inaccurate or you are unsure where to even start
 
 ### Basal Testing
 
+!!! tip "Basal Testing Dosing Mode"
+    Trio has a **Basal Testing** [Dosing Mode](../closed-loop.md#basal-testing). In this mode Trio makes no changes unless your glucose goes low, so you can see how your basal rates work on their own. Plan basal tests with your care team.
+
 <!-- TODO: Update basal testing description -->
 The standard method is to test your basal by having a relaxing 4-6 hours without eating at least two hours before you begin the test. Does your blood sugar stay steady? Or do you climb and need a correction? Or do you go low and need to eat? Setting accurate basal rates is crucial for Trio success. They determine how much of the insulin delivered (from basal and bolus) is counted as insulin on board (IOB).
 
