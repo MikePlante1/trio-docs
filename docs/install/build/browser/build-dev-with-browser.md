@@ -3,6 +3,11 @@
 !!! tip "Use for `dev` or feature branch"
     This page is useful for building the `dev` branch or any other feature branch found in Trio. Where you see `dev` just replace with `branch-name` where `branch-name` is the branch you want.
 
+!!! warning "Most people should build `main`"
+    The released version of *Trio* (version 1.1.0 at the time of writing) is on the `main` branch. You do not need this page to get the released version. See [Browser Build Update](browser-update.md).
+
+    The `dev` branch is for testers. It changes often and can contain lightly tested features that affect insulin delivery. A build made from `dev` or any other branch that is not `main` shows a warning titled "Hey Trioneer, watch out!" each time the app starts. To go back to the released version, see [Return to the Released Version](../../return-to-main.md).
+
 These steps assume:
 
 * You previously built Trio using *GitHub* Actions (Browser Build)
@@ -13,7 +18,7 @@ These are the new steps for you to follow:
 1. [Configure `Fork` with `dev` branch](#configure-fork-with-dev-branch)
     * Optional: [Configure the `dev` branch as default](#configure-the-dev-branch-as-default)
 1. If new Identifiers are required: [Update <code>Identifiers</code>](#update-identifiers)
-1. If Time Sensitive Notifications hasn't been enabled yet: [Enable Time Sensitive Notifications](#enable-time-sensitive-notifications)
+1. If you have not done so before: [Check Capabilities for your Identifiers](#enable-time-sensitive-notifications)
 1. Optional: [Update <code>Certificates</code>](actions/generate-certificates.md); this is included in Build Trio
 1. [Build Trio `dev`](#build-the-app)
 
@@ -88,7 +93,7 @@ The `dev` branch of the `nightscout/Trio` repository will be updated frequently.
 
 Tap the `Code` button (upper left) and ensure this branch in your `fork` is up to date.
 
-* Select the desired branch in the dropdown menu (this graphic shows `main` branch, to get 0.5 (or newer), you must choose `dev` branch)
+* Select the desired branch in the dropdown menu (this graphic shows the `main` branch; to update the test version, you must choose the `dev` branch)
 * If the message indicates this branch is "behind", tap on the sync `fork` button and then the Update branch button
 
 > ![message displayed when your fork of is behind the origin version](img/github-build-check-fork-status.svg){width="700"}
@@ -97,7 +102,7 @@ Tap the `Code` button (upper left) and ensure this branch in your `fork` is up t
 
 ### Update <code>Identifiers</code>
 
-If identifiers are added to the `dev` or feature branch you are using, this will be required, otherwise you can skip this.
+If identifiers are added to the `dev` or feature branch you are using, this will be required, otherwise you can skip this. Version 1.1.0 did not add any identifiers compared to version 1.0.x. Announcements in the community tell you when a branch needs this step.
 
 Refer to the graphic below for the numbered steps:
 
@@ -119,10 +124,11 @@ The `Add Identifiers`&nbsp;<span class=notranslate>Action</span>&nbsp; should su
 
 ### Enable Time Sensitive Notifications
 
-*Trio* `dev` version 0.8.4.3 added the requirement for the Time Sensitive Notifications capability to be enabled for your `Trio` Identifier. If you already enabled it, you can skip this step.
+*Trio* requires the Time Sensitive Notifications capability to be enabled for your `Trio` Identifier. This is true for the released version on `main` as well as for `dev`. If you already enabled it, you can skip this step.
 
 * This is a one-time manual step in your *Apple Developer* account - the `Add Identifiers` action does not enable this capability for you
 * If the capability is not enabled, the `Build Trio` action fails
+* While you are there, confirm that the `Trio App Group` is assigned to the `Trio`, `Trio Watch App` and `Trio Watch Complication` Identifiers. Since version 1.1.0 the build fails if a watch Identifier is missing the App Group. See [Add Trio App Group to Identifiers](actions/prepare-app.md#add-trio-app-group-to-identifiers)
 
 Follow the directions at [Enable Time Sensitive Notifications](actions/prepare-app.md#enable-time-sensitive-notifications), then return to this page and continue with [Build the App](#build-the-app).
 
@@ -163,7 +169,7 @@ error: Provisioning profile "match AppStore org.nightscout.***.trio" doesn't inc
 
 ### Identifiers Error
 
-This example is from the past when Push Notifications were added to the `dev` branch.
+This example is from the past when Push Notifications were added to the `dev` branch. You will see a similar error whenever a branch needs an Identifier or capability that your *Apple Developer* account does not have yet.
 
 #### Example Error
 

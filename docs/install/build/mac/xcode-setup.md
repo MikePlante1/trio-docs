@@ -36,7 +36,7 @@ First, choose an appropriate Xcode version for your iOS device. Then, determine 
 
 ### How do all the minimum versions relate to each other?
 
-The current release of Trio requires iOS 16.3 or higher, Xcode version 15 or higher, and macOS 13.5 or higher. 
+The current release of Trio requires iOS 17.6 or higher on the phone (and watchOS 10.6 or higher on an Apple Watch). The Xcode and macOS versions you need depend on the iOS version of your phone. Because these requirements change often, plan to use the most recent released versions of Xcode and macOS. 
 
 The table below lists the **minimum** requirements to build the current release of Trio. If your macOS or Xcode version is higher, you can build with a Mac.
 

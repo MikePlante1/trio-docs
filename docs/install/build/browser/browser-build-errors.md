@@ -85,13 +85,19 @@ If you get an error in an Action, examine the display and scroll down to view th
 
 ### Time Sensitive Notifications Error
 
-*Trio* version 0.8.4.3 added a requirement for Time Sensitive Notifications capability to be enabled for your `Trio` Identifier. If it is not enabled, the `Build Trio` action fails with an error similar to this:
+*Trio* requires the Time Sensitive Notifications capability to be enabled for your `Trio` Identifier. If it is not enabled, the `Build Trio` action fails with an error similar to this:
 
 ``` { .text .wrap }
 error: Provisioning profile "match AppStore org.nightscout.***.trio" doesn't include the com.apple.developer.usernotifications.time-sensitive entitlement.
 ```
 
 **Solution:** [Enable Time Sensitive Notifications](actions/prepare-app.md#enable-time-sensitive-notifications) for your `Trio` Identifier, then run the `Build Trio` action again.
+
+### App Group Error for the Watch App
+
+Starting with *Trio* version 1.1.0, the `Trio Watch App` and `Trio Watch Complication` Identifiers must have the `Trio App Group` assigned. If one of them does not, the `Build Trio` action fails with a message that a provisioning profile for an identifier ending in `watchkitapp` or `TrioWatchComplication` does not include an application groups entitlement.
+
+**Solution:** [Add the Trio App Group](actions/prepare-app.md#add-trio-app-group-to-identifiers) to both watch Identifiers, then run the `Build Trio` action again.
 
 ### Other Errors
 

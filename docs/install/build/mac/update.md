@@ -28,6 +28,10 @@
 
 Under ordinary circumstances, you only have to update Trio once it expires (1 year for a paid account). However, we encourage regular updates when new versions are released because they often contain bug fixes or improvements, which may increase operational stability.
 
+### Updating from Version 1.0.x to 1.1.0
+
+Version 1.1.0 changes alarms and the Dexcom G6 / ONE connection, and it needs watchOS 10.6 or newer on an Apple Watch. Read [Updating from Version 1.0.x to 1.1.0](../../upgrade.md#updating-from-version-10x-to-110) before you build, and check the listed items in the app after you build.
+
 ### iOS Updates
 
 Before updating Trio, it is important to check for any iOS updates. It's good practice to keep your other devices updated wherever possible. If updates are available, check their compatibility with Trio before updating.

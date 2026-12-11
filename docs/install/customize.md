@@ -13,6 +13,10 @@ Depending on your iPhone settings and model, you may have Face ID or Touch ID en
 
 **Steps:**
 
+!!! warning "These steps do not match Trio version 1.1.0"
+
+    The steps below were written for an older version of *Trio*. In version 1.1.0 the file is located at `Trio/Sources/Services/UnlockManager/UnlockManager.swift`, and the line shown below is no longer in that file. There is currently no documented replacement for this customization. Do not guess at a change to code that protects bolus delivery. Ask in the community first.
+
 Edit line 28 of the file `FreeAPS/Sources/Services/UnlockManager/UnlockManager.swift`
 
 Code before modification: 
@@ -38,7 +42,7 @@ The default value is 0.0 U of extra insulin. If you use this customization, star
 
 Edit line 80 of the file `OmnipodKit/OmnipodKit/OmnipodCommon/Pod.swift`
 
-Code before modification: 
+Code before modification (the line also ends with a comment that you can leave in place): 
 ```swift
 static let cannulaInsertionUnitsExtra = 0.0
 ```
@@ -54,6 +58,10 @@ There are several different app icon options built into Trio, but you can still 
 
 ![Logo Alicorn](../assets/images/logo-alicorn.png){width=250}
 {align=center}
+
+!!! warning "These steps do not match Trio version 1.1.0"
+
+    The steps below were written for an older version of *Trio*. In version 1.1.0 the app icons are stored differently. Each icon is a folder ending in `.icon` under `Trio/Resources/Icons/`, with a preview picture under `Trio/Resources/Assets.xcassets/app_icon_images/`, and the list of icons is in `Trio/Sources/Models/Icons.swift`. The folder and file names in the steps below no longer exist, so following them as written does not work. Updated steps have not been documented yet.
 
 1. Go into the folder `FreeAPS/Resources/Assets.xcassets/` and create a new folder called `ivan.appiconset`
    

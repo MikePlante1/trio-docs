@@ -1,12 +1,12 @@
 # Return to the Released Version
 
-*Trio* keeps its released version on the `main` branch. Test versions live on the `dev` branch and on feature branches.
+*Trio* keeps its released version on the `main` branch. At the time of writing, that is version 1.1.0. Test versions live on the `dev` branch and on feature branches.
 
 If *Trio* shows you a warning at startup saying it was built from `dev` or from another branch, this page tells you how to get back to the released version.
 
 !!! info "Why am I seeing a warning?"
 
-    *Trio* checks which branch it was built from each time it starts, and warns you if that branch is not `main`. The warning appears once per start, so it comes back if you quit *Trio* and open it again.
+    *Trio* checks which branch it was built from each time it starts, and warns you if that branch is not `main`. The warning is titled "Hey Trioneer, watch out!" and has two buttons: `I'm a Tester` closes the warning, and `How to Return to Main` opens this page. The warning appears once per start, so it comes back if you quit *Trio* and open it again.
 
     * The `main` branch is the released version and is what almost everyone should run
     * The `dev` branch is for expert testers — it changes often and contains features that have not been fully tested
@@ -29,7 +29,7 @@ Moving from `dev` back to `main` is usually a **downgrade** — the version on `
     Before you switch:
 
     * Find the version on `main` — see the [Trio releases page](https://github.com/nightscout/Trio/releases){: target="_blank" }
-    * Find the version you are running now — open *Trio* and go to Settings, where the version is shown at the bottom
+    * Find the version you are running now — open *Trio* and go to Settings, where the version is shown
     * If the version on `main` is **older** than the version you are running, ask on [Facebook](https://facebook.triodocs.org){: target="_blank" } or [Discord](https://discord.triodocs.org){: target="_blank" } whether that particular downgrade is safe before you build
 
     If your build does end up stuck on the loading screen, you have not lost your settings — reinstalling the version you were on before will let *Trio* open normally again.
@@ -114,7 +114,7 @@ The startup warning stops appearing once you are running a build made from `main
 
 If you still see it:
 
-* Check that the build you installed is actually the new one — open Settings in *Trio* and look at the version and branch shown at the top
+* Check that the build you installed is actually the new one — open Settings in *Trio* and look at the version and branch shown there
 * For a browser build, check that you selected `main` in the `Build Trio` action, not just as your default branch
 * Remember that *TestFlight* may still be offering you the older build — make sure you installed the newest one
 

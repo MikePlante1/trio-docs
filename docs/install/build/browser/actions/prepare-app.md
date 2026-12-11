@@ -35,6 +35,9 @@ These are the <code>Identifiers</code> created by running the *GitHub* action "<
     - Before saving the `Trio` Identifier, [Enable Time Sensitive Notifications](#enable-time-sensitive-notifications) as described in the next section
     - Repeat the App Group assignment for the other 2 <code>Identifiers</code> that need to have an App Group assigned: `Trio Watch App` and `Trio Watch Complication`
 
+!!! important "Do not skip the two watch Identifiers"
+    Starting with *Trio* version 1.1.0, the watch app and the watch complication use the `Trio App Group`. If the App Group is missing from either of these <code>Identifiers</code>, the `Build Trio` action fails. This applies even if you do not own an Apple Watch.
+
 ### Enable Time Sensitive Notifications
 
 There is one difference for the `Trio` Identifier compared to the other <code>Identifiers</code>. You must manually enable the Time Sensitive Notifications capability.

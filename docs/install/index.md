@@ -11,6 +11,8 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
 !!! important "Attention Trio Users"
     The `main` branch is the preferred build for everyone except expert builders.
 
+    If you are updating from version 1.0.x to 1.1.0, please read [Updating from Version 1.0.x to 1.1.0](upgrade.md#updating-from-version-10x-to-110) before updating.
+
     If you are coming from an older `main` version 0.2.x, please read the [Migration Guide](../configuration/migration/trio-02x-migration.md) before updating.
 
 <div class="grid cards" markdown>

@@ -1,11 +1,13 @@
 
 <!--include-markdown-start-->
 
-Trio is compatible with phones running on **iOS 17 or newer**.
+Trio is compatible with phones running on **iOS 17.6 or newer**.
 
-These iPhones are compatible with iOS version 17 and newer:
+These iPhones are compatible with iOS version 17.6 and newer:
 
-- iPhone 17*, all variants
+- iPhone Duo
+- iPhone 18 Pro and iPhone 18 Pro Max
+- iPhone 17*, all variants, and iPhone Air
 - iPhone 16*, all variants
 - iPhone 15, all variants
 - iPhone 14, all variants

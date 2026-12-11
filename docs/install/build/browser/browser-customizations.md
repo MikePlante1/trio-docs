@@ -9,7 +9,7 @@ If you ever want to use a different branch or commit for a submodule than the on
 1. Go to the repository of interest - it does not need to be in the same repository that Trio uses
     * If you provide the full SHA, GitHub can find that specific code version while running the build_trio.yml action
 2. Identify the exact commit you want to use and record the full SHA
-3. Go into the `.github/workflows/build_trio.yml` file and edit it at or around line 217 (in the Customize Trio section)
+3. Go into the `.github/workflows/build_trio.yml` file and edit it in the `Customize Trio` section (this section starts at or around line 211 in *Trio* version 1.1.0; add your lines at the end of that section, after the comment lines that begin with `#`)
 4. Add 3 lines to bring in the desired commit
     * First line is a comment explaining what you are doing
     * Second line defines the submodule commit you want to use

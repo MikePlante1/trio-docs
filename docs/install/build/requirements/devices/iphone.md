@@ -1,6 +1,6 @@
 # Compatible Phones
 
-Trio requires a relatively recent iPhone. The faster the phone, the better for the algorithm and battery life. You need a minimum version of the mobile operating software, called the phone's "iOS", to be installed on your iPhone. Trio is compatible with iPhones running on iOS 17 or newer.
+Trio requires a relatively recent iPhone. The faster the phone, the better for the algorithm and battery life. You need a minimum version of the mobile operating software, called the phone's "iOS", to be installed on your iPhone. Trio is compatible with iPhones running on iOS 17.6 or newer.
 
 ## iPhone
 
@@ -39,8 +39,8 @@ When you build Trio on your phone from Xcode directly, you must enable Developer
 Apple provides frequent updates to the iOS. These updates often include critical security patches and improved new features. 
 
 Updates to iOS _could_ make Trio stop working.  
-- **Minor** updates (like 16.5 -> 16.5.1) are usually not an issue.  
-- **Major** updates (like 17.x -> 18.x) often contain changes that Trio developers need to include in the app.
+- **Minor** updates (like 18.5 -> 18.5.1) are usually not an issue.  
+- **Major** updates (like 18.x -> 26.x) often contain changes that Trio developers need to include in the app.
 
 !!! warning "Turn Off Automatic Update Installs!"
     
@@ -68,4 +68,4 @@ Make sure your phone's battery is functioning optimally. Your phone will become 
 
 Trio has a companion app for the Apple Watch. The companion app shows the loop status and current insulin and carbs onboard. It also lets you add carbs, do a manual bolus, and set a temporary target. However, the companion app only serves as a remote control for the iPhone app; connection to the CGM and pump is still done through your iPhone, and you will have to bring it with you.
 
-Apple Watch Series 3 and newer are supported. Newer versions of the Apple Watch have better battery life and support always-on display.
+The Trio watch app requires **watchOS 10.6 or newer**. Trio version 1.0.x worked with watchOS 10.0, so if your watch is on an older watchOS 10 version, update the watch before you update Trio. Apple offers watchOS 10 for Apple Watch Series 4 and newer; older watches cannot run the Trio watch app. Newer versions of the Apple Watch have better battery life and support always-on display.
