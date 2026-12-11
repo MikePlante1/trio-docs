@@ -14,7 +14,7 @@ Trio will target this value when calculating insulin needs. It should be set to 
 
 Go to **Settings > Therapy > Glucose Targets**.
 
-![Target Profile Menu](img/glucose_target_menu.png){ width="600px"  }
+![Target Profile Menu](../../img/TherapyMenu.png){ width="300px"  }
 {align=center}
 
 !!! info "Which profile am I editing?"
@@ -33,7 +33,7 @@ Adjust the target glucose value with the picker on the left.
 
 The picker offers 72 mg/dL to 180 mg/dL (4 mmol/L to 10 mmol/L). Each entry is a single target value, not a range.
 
-![Edit Glucose Target](img/set_glucose_target.png){ width="600px"  }
+![Edit Glucose Target](img/set_glucose_target.png){ width="400px"  }
 {align=center}
 
 ### Step 4
@@ -45,8 +45,6 @@ Adjust the start time with the picker on the right. Each entry applies from its 
 - Two entries cannot start at the same time.
 - A schedule can have at most 48 entries.
 
-![Edit Target Time](img/set_target_time.png){ width="600px"  }
-{align=center}
 
 ### Step 5
 
@@ -56,14 +54,14 @@ Repeat Steps [2](#step-2), [3](#step-3), and [4](#step-4) until all targets are 
 
 Should you need to delete an entry, just swipe left on the entry you need to remove. The last remaining entry cannot be deleted.
 
-![Delete Target](img/5_delete_target.png){ width="300px"  }
+![Delete Target](img/5_delete_target.png){ width="400px"  }
 {align=center}
 
 ### Step 6 **IMPORTANT**
 
 Save your changes! Tap **Save** at the bottom of the screen. The button can only be tapped when there is a change to save. If you leave the screen without saving, your changes are lost.
 
-![Save Target Changes](img/save_glucose_target.png){ width="300px"  }
+![Save Target Changes](img/save_profile.png){ width="300px"  }
 {align=center}
 
 ### Step 7

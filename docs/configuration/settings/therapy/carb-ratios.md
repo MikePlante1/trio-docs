@@ -65,7 +65,7 @@ The standard way to adjust your CR is a test meal experiment, which can be done 
 
 Go to **Settings > Therapy > Carb Ratios**.
 
-![CR Profile Menu](img/carb_menu.png){ width="600px"  }
+![CR Profile Menu](../../img/TherapyMenu.png){ width="300px"  }
 {align=center}
 
 !!! info "Which profile am I editing?"
@@ -84,7 +84,7 @@ Adjust the carb ratio (in g/U) with the picker on the left.
 
 The picker offers 1 g/U to 50 g/U in steps of 0.1 g/U.
 
-![Edit CR Rate](img/set_carb_ratio.png){ width="600px"  }
+![Edit CR Rate](img/set_carb_ratio.png){ width="400px"  }
 {align=center}
 
 ### Step 4
@@ -96,8 +96,6 @@ Adjust the start time with the picker on the right. Each entry applies from its 
 - Two entries cannot start at the same time.
 - A schedule can have at most 48 entries.
 
-![Edit CR Time](img/set_carb_time.png){ width="600px"  }
-{align=center}
 
 ### Step 5
 
@@ -107,14 +105,14 @@ Repeat Steps [2](#step-2), [3](#step-3), and [4](#step-4) until all CRs are set
 
 Should you need to delete an entry, just swipe left on the entry you need to remove. The last remaining entry cannot be deleted.
 
-![Delete CR](img/5_delete_cr_profile.png){ width="300px"  }
+![Delete CR](img/5_delete_cr_profile.png){ width="400px"  }
 {align=center}
 
 ### Step 6 **IMPORTANT**
 
 Save your changes! Tap **Save** at the bottom of the screen. The button can only be tapped when there is a change to save. If you leave the screen without saving, your changes are lost.
 
-![Save CR Changes](img/save_cr_profile.png){ width="300px"  }
+![Save CR Changes](img/save_profile.png){ width="300px"  }
 {align=center}
 
 ### Step 7

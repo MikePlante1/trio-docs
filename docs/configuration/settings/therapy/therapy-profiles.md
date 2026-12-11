@@ -51,6 +51,9 @@ The screen has three parts:
 - **Scheduled Switches**: the weekly starts you have set up, if any.
 - **Save Current Settings as New Profile**: the button that creates a new profile.
 
+![Therapy Profiles screen](img/therapy_profiles_list.png){ width="300px"  }
+{align=center}
+
 ## Create a Profile
 
 A new profile always starts as a copy of the active profile.
@@ -79,6 +82,9 @@ Tap a profile in the list to open it. The page shows:
 - Whether the profile is "Active" or "Not active"
 - Its Basal Rates, Carb Ratios, Insulin Sensitivities and Glucose Targets, each with an **Edit** row
 - The buttons **Activate Profile**, **Rename Profile** and **Delete Profile**, where they apply
+
+![A Therapy Profile](img/therapy_profile_detail.png){ width="300px"  }
+{align=center}
 
 ## Edit a Profile
 

@@ -46,7 +46,7 @@ You can also monitor your IOB to determine if your basal profile is accurate. Co
 
 Go to **Settings > Therapy > Basal Rates**.
 
-![Basal Profile Menu](img/basal_profile_menu.png){ width="600px"  }
+![Basal Profile Menu](../../img/TherapyMenu.png){ width="300px"  }
 {align=center}
 
 !!! info "Which profile am I editing?"
@@ -72,7 +72,7 @@ The picker only offers rates that can be saved:
 
 Below the list, **Total** shows the sum of your scheduled basal insulin in U/day. Use it to check your entries.
 
-![Edit Basal Rate](img/set_basal_profile_rate.png){ width="600px"  }
+![Edit Basal Rate](img/set_basal_profile_rate.png){ width="400px"  }
 {align=center}
 
 ### Step 4
@@ -84,8 +84,6 @@ Adjust the start time with the picker on the right. Each entry applies from its 
 - Two entries cannot start at the same time.
 - A schedule can have at most 48 entries.
 
-![Edit Basal Time](img/set_basal_profile_time.png){ width="600px"  }
-{align=center}
 
 ### Step 5
 
@@ -95,7 +93,7 @@ Repeat Steps [2](#step-2), [3](#step-3), and [4](#step-4) until all basal rates 
 
 Should you need to delete an entry, just swipe left on the entry you need to remove. The last remaining entry cannot be deleted.
 
-![Delete Basal](img/5_delete_basal.png){ width="300px"  }
+![Delete Basal](img/5_delete_basal.png){ width="400px"  }
 {align=center}
 
 ### Step 6 **IMPORTANT**

@@ -73,7 +73,7 @@ There are a few ways you can work to adjust your ISF. The easiest method is simp
 
 Go to **Settings > Therapy > Insulin Sensitivities**.
 
-![ISF Profile Menu](img/isf_profile_menu.png){ width="600px"  }
+![ISF Profile Menu](../../img/TherapyMenu.png){ width="300px"  }
 {align=center}
 
 !!! info "Which profile am I editing?"
@@ -92,7 +92,7 @@ Adjust the ISF with the picker on the left.
 
 The picker offers 9 mg/dL/U to 540 mg/dL/U (0.5 mmol/L/U to 30 mmol/L/U). Values are shown in the glucose units you chose in [Units and Limits](units-limits.md#glucose-units).
 
-![Edit ISF Rate](img/set_isf_rate.png){ width="600px"  }
+![Edit ISF Rate](img/set_isf_rate.png){ width="400px"  }
 {align=center}
 
 ### Step 4
@@ -104,8 +104,6 @@ Adjust the start time with the picker on the right. Each entry applies from its 
 - Two entries cannot start at the same time.
 - A schedule can have at most 48 entries.
 
-![Edit ISF Time](img/set_isf_time.png){ width="600px"  }
-{align=center}
 
 ### Step 5
 
@@ -115,14 +113,14 @@ Repeat Steps [2](#step-2), [3](#step-3), and [4](#step-4) until all ISFs are set
 
 Should you need to delete an entry, just swipe left on the entry you need to remove. The last remaining entry cannot be deleted.
 
-![Delete ISF](img/5_delete_profile.png){ width="300px"  }
+![Delete ISF](img/5_delete_profile.png){ width="400px"  }
 {align=center}
 
 ### Step 6 **IMPORTANT**
 
 Save your changes! Tap **Save** at the bottom of the screen. The button can only be tapped when there is a change to save. If you leave the screen without saving, your changes are lost.
 
-![Save Changes](img/save_isf_profile.png){ width="300px"  }
+![Save Changes](img/save_profile.png){ width="300px"  }
 {align=center}
 
 ### Step 7
