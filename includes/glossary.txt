@@ -56,3 +56,10 @@
 *[watchOS]: Apple watch operating system; must be compatible with phone iOS
 *[workflow]: a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository
 *[Xcode]: program used to build an app
+*[AGP]: Ambulatory Glucose Profile, a standard report that shows glucose patterns over a typical day
+*[GMI]: Glucose Management Indicator, an estimate of A1c (HbA1c) calculated from average CGM glucose
+*[GRI]: Glycemia Risk Index, a score from 0 to 100 that combines time spent low and high; lower is less risk
+*[LGS]: Low Glucose Suspend, a Dosing Mode in which Trio may only lower or stop basal insulin
+*[TIR]: Time in Range, the share of glucose readings within a target range
+*[TITR]: Time in Tight Range, the share of glucose readings from the TIR lower threshold (70 or 63 mg/dL, 3.9 or 3.5 mmol/L) up to 140 mg/dL (7.8 mmol/L)
+*[TING]: Time in Normoglycemia, the older name for the Extended TIR lower threshold of 63 mg/dL (3.5 mmol/L)

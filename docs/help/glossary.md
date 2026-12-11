@@ -124,3 +124,17 @@ When Google Translate is selected:
 **<span translate="no">workflow</span>**&nbsp; (workflow): a set of instructions to GitHub to perform an action; the instruction files are found in the .github/workflows folder of the repository
 
 **<span translate="no">Xcode</span>**&nbsp; (Xcode): program used to build an app
+
+**<span translate="no">AGP</span>**&nbsp; (AGP): Ambulatory Glucose Profile, a standard report that shows glucose patterns over a typical day
+
+**<span translate="no">GMI</span>**&nbsp; (GMI): Glucose Management Indicator, an estimate of A1c (HbA1c) calculated from average CGM glucose
+
+**<span translate="no">GRI</span>**&nbsp; (GRI): Glycemia Risk Index, a score from 0 to 100 that combines time spent low and high; lower is less risk
+
+**<span translate="no">LGS</span>**&nbsp; (LGS): Low Glucose Suspend, a Dosing Mode in which Trio may only lower or stop basal insulin
+
+**<span translate="no">TIR</span>**&nbsp; (TIR): Time in Range, the share of glucose readings within a target range
+
+**<span translate="no">TITR</span>**&nbsp; (TITR): Time in Tight Range, the share of glucose readings from the TIR lower threshold (70 or 63 mg/dL, 3.9 or 3.5 mmol/L) up to 140 mg/dL (7.8 mmol/L)
+
+**<span translate="no">TING</span>**&nbsp; (TING): Time in Normoglycemia, the older name for the Extended TIR lower threshold of 63 mg/dL (3.5 mmol/L)
