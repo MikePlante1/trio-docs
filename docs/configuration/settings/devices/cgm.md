@@ -3,9 +3,9 @@ This section allows you to choose your glucose data source. Most options are sel
 
 ## Step 1: Add CGM
 
-The first step in setting up your continuous glucose monitor (CGM) on Trio is to tap the "Add CGM" button in the Devices Menu
+The first step in setting up your continuous glucose monitor (CGM) on Trio is to go to **Settings > Devices > Continuous Glucose Monitor** and tap **Add CGM**. Trio shows the CGMs it supports, grouped by manufacturer.
 
-![CGM Setup](img/cgm_setup.png)
+![Add CGM list](img/cgm_setup.png){ width="300px" }
 {align=center}
 
 ## Step 2: Select Your CGM
