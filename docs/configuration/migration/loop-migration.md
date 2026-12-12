@@ -19,6 +19,9 @@
 - **In-App Statistics**  
     There are multiple statistics and graphs available in the Trio app. Click the link to learn more about the [Statistics](../../usage/features/statistics.md) available in the app.
 
+- **Therapy Profiles**  
+    Trio 1.1.0 lets you save several complete sets of therapy settings (basal rates, carb ratios, insulin sensitivities, and glucose targets) and switch between them by hand or on a schedule. They are separate from [Overrides](../../usage/features/overrides.md), which adjust your settings temporarily. Learn more in [Therapy Profiles](../settings/therapy/therapy-profiles.md).
+
 - - -
 
 ## What to Expect in Your First 3 Hours

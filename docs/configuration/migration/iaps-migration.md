@@ -19,6 +19,9 @@
 - **No Dynamic Carb Ratio**  
     There is no evidence to support that your carb ratio varies as ISF does with increasing or decreasing glucose levels. For this reason, Dynamic CR has not been implemented in Trio 0.5+.
 
+- **Therapy Profiles**  
+    Trio 1.1.0 lets you save several complete sets of therapy settings (basal rates, carb ratios, insulin sensitivities, and glucose targets) and switch between them by hand or on a schedule. These are different from iAPS override "profiles", which correspond to [Overrides](../../usage/features/overrides.md) in Trio. Learn more in [Therapy Profiles](../settings/therapy/therapy-profiles.md).
+
 - - -
 
 ## What to Expect in Your First 3 Hours
@@ -230,7 +233,7 @@ The charts below will help you see which setting names or formats have changed, 
 | [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Features → Treatments → Meal Settings → Max Meal Absorption Time | ***No Equivalent Setting***  | N/A | N/A |
 | [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries | **Display and allow Fat and Protein entries**  | toggle <br> (On/Off) | Settings → UI/UX → Display and allow Fat and Protein entries |
 | [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | **Delay in Minutes** | decimal <br> (60) | Settings → Fat and Protein Conversion → Delay In Minutes |
-| **Maximum Duration** | ***Removed in Trio 1.1.0*** | N/A | **Maximum Duration In Hours**| decimal <br> (8) | Settings → Fat and Protein Conversion → Maximum Duration in Hours |
+| **Maximum Duration** | ***No longer a setting in Trio*** | N/A | **Maximum Duration In Hours**| decimal <br> (8) | Settings → Fat and Protein Conversion → Maximum Duration in Hours |
 | [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | **Interval In Minutes** | decimal <br> (30) | Settings → Fat and Protein Conversion → Interval In Minutes |
 | [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | **Override With A Factor Of** | decimal <br> (0.5) | Settings → Fat and Protein Conversion → Override With A Factor Of |
 

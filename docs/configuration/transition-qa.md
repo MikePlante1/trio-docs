@@ -12,13 +12,13 @@ meaning you can expect Trio to behave the same way AndroidAPS does generally.
     
 	- Custom automation
 	- Detailed reporting
-	- Working remote bolus (for caregivers, not working at the moment in Trio)
 	- A built-in learning program
 
 ??? note "Benefits of Trio"
     
     - Trio works on your iPhone and Apple Watch
-    - Trio has dynamic CR support
+    - Trio has [Remote Control](settings/features/remote-control.md) for caregivers, including remote bolus, carbs, overrides, and temporary targets
+    - Trio has [Therapy Profiles](settings/therapy/therapy-profiles.md) that you can switch between or schedule, similar to profile switches in AndroidAPS
 
 ??? note "Should I switch from AndroidAPS to Trio?"
     
@@ -41,8 +41,9 @@ iOS Loop uses different algorithms, meaning it has a different approach than Tri
     
     - Unannounced meals
     -  Less user interaction/correction
-    - Dynamic ISF and CR
-    - Highly customizable temporary profiles
+    - Dynamic ISF
+    - Highly customizable [Overrides](../usage/features/overrides.md) and [Temporary Targets](../usage/features/temp-targets.md)
+    - [Therapy Profiles](settings/therapy/therapy-profiles.md): several complete sets of therapy settings that you can switch between or schedule
     - Adaptive algorithm
 
 ??? note "Should I switch from Loop to Trio?"
@@ -81,7 +82,9 @@ iOS Loop uses different algorithms, meaning it has a different approach than Tri
 
 ??? note "Frequent, consistent variations in profile (Basal, ISF, CR)"
     
-    Illness, menstrual cycle, inactive days, active days, home office days, stressful events... In these situations, the overall insulin need differs from your usual need. Like Loop's Overrides, Trio has Profiles that can change basal rate, ISF, CR, and target BG within a pre-set timeframe. What Trio Profiles do that Loop Overrides do not do is provide the option to temporarily disable SMBs and apply adjustments to only basal, basal, and ISF, basal and CR, or all three.
+    Illness, menstrual cycle, inactive days, active days, home office days, stressful events... In these situations, the overall insulin need differs from your usual need. Like Loop's Overrides, Trio has [Overrides](../usage/features/overrides.md) that can change basal rate, ISF, CR, and target BG within a pre-set timeframe. What Trio Overrides do that Loop Overrides do not do is provide the option to temporarily disable SMBs and apply adjustments to only basal, basal, and ISF, basal and CR, or all three.
+
+    For patterns that repeat (for example weekdays and weekends, or shift work), Trio 1.1.0 also has [Therapy Profiles](settings/therapy/therapy-profiles.md). A Therapy Profile is a complete, separately saved set of basal rates, carb ratios, insulin sensitivities, and glucose targets. You can switch profiles by hand or on a schedule. Discuss the values in each profile with your care team.
 
 
 <b><i>If any of those sound familiar, consider a switch to Trio</b></i>
@@ -128,30 +131,32 @@ The Trio algorithm does not consider future carbs. What does this mean? The algo
 
 ### iAPS Ver 2.3.3 or Earlier
 
-Transitioning from iAPS 2.3.3 to Trio is currently straightforward. The screens and menus will be very familiar.
+Trio was originally forked from iAPS 2.3.3, but the screens, menus, and setting names have changed substantially since then.
 
 #### Settings
 
-Your settings will need to be entered manually, but they can all be entered one-by-one from your iAPS settings without adjustment. If you have Nightscout, you can import your Pump Settings, Basal Profile, ISF, CR, Target Glucose, and previous CGM readings from the Nightscout Menu.
+Trio does not read your settings from the iAPS app. When you first open Trio, the onboarding wizard walks you through every setting. See the [New User Setup Guide](new-user-setup.md) and the detailed [iAPS migration guide](migration/iaps-migration.md), which maps each iAPS setting name to its Trio name.
+
+You have two ways to enter your therapy settings (Glucose Targets, Basal Rates, Carb Ratios, and Insulin Sensitivities):
+
+- Enter them one-by-one from your iAPS settings.
+- If iAPS uploaded your profile to Nightscout, import them from Nightscout during onboarding.
 
 <b>Import Settings With Nightscout</b>
 
- 1. Connect Nightscout to your Trio app (If you've already connected your Nightscout site, skip to step 2)
+ 1. At the Nightscout step of the onboarding wizard, choose to set up Nightscout, enter your Nightscout URL and API secret, and tap `Connect to Nightscout`.
+ 2. Choose to import your existing therapy settings from Nightscout. Trio imports Glucose Targets, Basal Rates, Carb Ratios, and Insulin Sensitivities. If your Nightscout site holds several profiles, Trio imports them as [Therapy Profiles](settings/therapy/therapy-profiles.md).
+ 3. Trio sets the glucose units (mg/dL or mmol/L) from the imported Nightscout profile. Check the units at the next step.
+ 4. Review every imported value in the steps that follow. Delivery limits (such as Maximum Bolus and Maximum Basal Rate) and algorithm settings are not imported. You set them in the wizard.
+ 5. Backfill Glucose (optional, after onboarding)
     * Open the Settings Menu ⚙️ in the Trio app
-    * Tap `Nightscout` to open the Nightscout Menu
-    * Tap `Connect >`
-    * Enter your Nightscout URL and API Secret in the spaces provided
-    * Press `Connect to Nightscout`
- 2. Verify the `Glucose Units` in the Trio app match the units used in Nightscout (If they do not match, the import will fail)
-    * Open the Settings Menu ⚙️ in the Trio app
-    * Tap `Preferences` to open the Preferences Menu
-    * Verify the `Glucose Units` are correct
- 4. Import settings
-    * Open the Settings Menu ⚙️ in the Trio app
-    * Tap `Nightscout` to open the Nightscout Menu
-    * Tap `Import settings`
- 5. Backfill Glucose
-    * In the same Nightscout Menu, you can also backfill missing glucose readings from Nightscout
+    * Tap `Services`, then `Nightscout`
+    * Tap `Backfill Glucose` to fill in the last 24 hours of glucose readings from Nightscout
+
+!!! note
+
+    The Nightscout settings import is only offered during onboarding. After onboarding there is no `Import settings` button. Change your therapy settings in **`⚙️ Settings › Therapy`** instead. See [Nightscout](settings/services/nightscout.md).
+
 <br>
 
 !!! warning "Dynamic Settings"
@@ -162,11 +167,11 @@ Your settings will need to be entered manually, but they can all be entered one-
 
 #### Settings
 
-As with iAPS ver 2.3.3, your settings must be entered manually and/or [transferred from Nightscout](#iaps-ver-233-or-earlier). It is also recommended that you wait 7 days before enabling dynamic settings. In the meantime, you may notice some adjustments made by autosens.
+As with iAPS ver 2.3.3, your settings must be entered manually and/or [imported from Nightscout during onboarding](#iaps-ver-233-or-earlier). It is also recommended that you wait 7 days before enabling dynamic settings. In the meantime, you may notice some adjustments made by autosens.
 
 #### Other Differences
 
-Trio was forked from iAPS ver 2.3.3. If you used iAPS prior to February 2024, you may recognize the main screen. As the Trio app develops, the screen and menus will diverge substantially from iAPS 2.3.3 and 3.0+. For now, the focus has been on the code behind the scenes. For a comprehensive list of all changes and updates made to create Trio, please view the [PR](https://github.com/nightscout/Trio/pull/2) that merged all the foundational, developmental work into the main version used today.
+Trio was forked from iAPS ver 2.3.3. Since then, the Trio screens and menus have diverged substantially from iAPS 2.3.3 and 3.0+. Use the [iAPS migration guide](migration/iaps-migration.md) to find each setting. For a comprehensive list of all changes and updates made to create Trio, please view the [PR](https://github.com/nightscout/Trio/pull/2) that merged all the foundational, developmental work into the main version used today.
 
 ## Coming From Commercial Closed-Loop Systems
 
@@ -176,7 +181,7 @@ Are you using a commercial closed-loop system like Insulet's Omnipod 5, Tandem's
 
 - Read the documentation. 
 - Build the app. 
-- Go through all the settings and tap the setting name to get an explanation of what each setting does.
+- Go through all the settings and tap the question mark icon next to a setting to get an explanation of what it does.
 
 
 If you have any questions, feel free to reach out on [Discord](https://discord.triodocs.org) or [Facebook](https://facebook.triodocs.org). But please read the docs first.

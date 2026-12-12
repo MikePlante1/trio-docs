@@ -17,6 +17,9 @@
 - **Important Re: Autotune**  
     Autotune has not performed as it was intended for years with the addition of Dynamic ISF and the change from a single ISF and CR in Therapy settings. For this reason, we have removed it until it can be rewritten to work with Trio or a new Autotune-like feature can be built.
 
+- **Therapy Profiles**  
+    Trio 1.1.0 lets you save several complete sets of therapy settings (basal rates, carb ratios, insulin sensitivities, and glucose targets) and switch between them by hand or on a schedule. This is similar to profile switches in AndroidAPS. Temporary percentage adjustments are done with [Overrides](../../usage/features/overrides.md) in Trio. Learn more in [Therapy Profiles](../settings/therapy/therapy-profiles.md).
+
 - - -
 
 ## What to Expect in Your First 3 Hours
@@ -216,7 +219,7 @@ When you move your settings from AAPS to Trio, there are multiple settings that 
 | [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Features → Treatments → Meal Settings → Max Meal Absorption Time | **Meal max absorption time** | decimal <br> (6) | Preferences → Absorption Settings → Advanced → Meal max absorption time |
 | [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries | ***No Equivalent Setting*** | N/A | N/A |
 | [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | ***No Equivalent Setting*** | N/A | N/A |
-| **Maximum Duration** | ***Removed in Trio 1.1.0*** | N/A | ***No Equivalent Setting*** | N/A | N/A |
+| **Maximum Duration** | ***No longer a setting in Trio*** | N/A | ***No Equivalent Setting*** | N/A | N/A |
 | [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | ***No Equivalent Setting*** | N/A | N/A |
 | [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | ***No Equivalent Setting*** | N/A | N/A |
 

@@ -42,6 +42,8 @@
     More info at [LoopFollowDocs](https://loopfollowdocs.org/remote/remote-control-trio/)
 - **Autotune Removed**  
     Autotune has not performed well with the addition of Dynamic ISF and many users using multiple ISF and CR in Therapy settings. For this reason, we have removed it until an improved Autotune-like feature is built.
+- **Therapy Profiles**  
+    Trio 1.1.0 lets you save several complete sets of therapy settings (basal rates, carb ratios, insulin sensitivities, and glucose targets) and switch between them by hand or on a schedule. Your existing therapy settings become the default profile. Learn more in [Therapy Profiles](../settings/therapy/therapy-profiles.md).
 
 ### What *Will* Transfer from Trio 0.2 to Trio 0.5 (or higher)?
 
