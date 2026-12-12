@@ -31,11 +31,11 @@ Please use the navigation menu :fontawesome-solid-bars:, search bar :fontawesome
     
     🚧 Documentation Under Construction 🚧
 
-  - __[Share Logs](share-logs.md) ✏️__
+  - __[Share Logs](share-logs.md)__
 
     - - -
     
-     Export Trio’s application logs through the iOS share sheet for quick support.
+     Export Trio’s logs or send a private report to the Trio team from the Report a Problem screen.
 
 - -   __[Submit an Issue](https://github.com/nightscout/trio-docs/issues/new/choose)__
 

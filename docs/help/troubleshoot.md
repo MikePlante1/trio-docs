@@ -30,9 +30,9 @@ When you find out your pump has failed, immediately open loop to prevent Trio fr
     - Enter carbs for treatment into Trio, but do not bolus for it
     - Consider reducing your profile ISF or Adjustment Factor if Dynamic ISF is enabled
 
-Low blood sugar events can happen from time to time, but you will typically not require as many carbs to treat your lows as opposed to MDI or using a pump. When you treat a low, you should enter the carbs consumed into the Trio system so its autotune functionality can make better choices on your ICR, ISF, and basal rates.
+Low blood sugar events can happen from time to time, but you will typically not require as many carbs to treat your lows as opposed to MDI or using a pump. When you treat a low, you should enter the carbs consumed into the Trio system so that its carbs on board (COB) and glucose forecasts stay accurate. Trio does not have an Autotune feature, so it will not change your carb ratios, ISF, or basal rates for you.
 
-If you experience a roller coaster pattern of highs and lows after treatment, your [insulin sensitivity factor (ISF)](../configuration/settings/therapy/isf.md) is most likely to blame. Consider making your insulin sensitivity less aggressive by 10% or reducing your adjustment factor by 0.1 increments. 
+If you experience a roller coaster pattern of highs and lows after treatment, your [insulin sensitivity factor (ISF)](../configuration/settings/therapy/isf.md) is most likely to blame. Consider discussing with your care team whether to make your insulin sensitivity less aggressive, or, if you use Dynamic ISF, whether to lower your Adjustment Factor in small steps (it is shown as a percentage in Trio). 
 
 
 ## Rebound Lows
@@ -79,3 +79,38 @@ In this scenario, you are not getting enough insulin upfront to deal with the ca
 3. In both (1) and (2), if you use the dynamic ISF feature, you should consider lowering the Adjustment Factor and adjusting the Autosens max/min settings.
 
 Please read through the chapters on [Autosens](../configuration/settings/algorithm/autosens.md) and [Dynamic settings](../configuration/settings/algorithm/dynamic-settings.md).
+
+## Nightscout Is Not Updating
+
+!!! tip "Tips"
+
+    - Uploading to Nightscout is off by default, even after you connect.
+    - The Nightscout URL must start with `https://`.
+
+Check the following in **`⚙️ Settings › Services › Nightscout`**:
+
+1. **Connect** shows a green check mark. If not, re-enter your URL and API secret and tap **Connect to Nightscout**. Trio shows **Invalid URL** if the address does not start with `https://`.
+2. **Upload › Allow Uploading to Nightscout** is on. Without it, Trio uploads nothing.
+3. **Upload › Upload Glucose** is on if you want Trio to upload CGM readings. If another app already uploads glucose to the same site, keep it off to avoid duplicates.
+4. Your iPhone has an internet connection.
+
+If carbs or temporary targets entered in Nightscout do not appear in Trio, check that **Fetch › Allow Fetching from Nightscout** is on. See [Nightscout](../configuration/settings/services/nightscout.md) for details.
+
+## Gaps in the Glucose Graph
+
+If Trio missed glucose readings, for example after reinstalling the app, and the readings are in Nightscout, you can fill in the last 24 hours with **`⚙️ Settings › Services › Nightscout › Backfill Glucose`**.
+
+## Asking for Help
+
+If you cannot solve a problem yourself, the community can help on [Discord](https://discord.triodocs.org) or [Facebook](https://facebook.triodocs.org). Helpers will often ask for your logs.
+
+- Tap **`⚙️ Settings › Report a Problem`** to create a log file or to send a private report to the Trio team.
+- For a problem with one device, you can create a smaller file with **Share Pump Logs** or **Share CGM Logs** on the pump or CGM settings screen.
+- Trio keeps about 8 days of logs, so export soon after the problem happens.
+- Log files contain health data. Review them before posting anywhere public.
+
+See [Sharing Trio Logs](share-logs.md) for step-by-step instructions.
+
+!!! warning
+
+    Community helpers and the Trio team are volunteers and cannot give medical advice. If you are unsure whether insulin is being delivered correctly, use your backup plan and contact your care team.

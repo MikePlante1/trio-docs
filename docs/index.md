@@ -12,6 +12,19 @@ Trio is an open-source automated insulin delivery system (OS-AID) for iOS based 
 
 This system considers your user-entered settings, carbohydrates, and historical insulin use to automate insulin delivery to reduce the time spent managing your diabetes.
 
+## What Trio 1.1.0 Supports
+
+- **Pumps:** Omnipod (Classic/Eros, DASH, 5), Medtronic MiniMed (selected models), Medtrum Nano, Dana (DanaRS, Dana-i), and Tandem Mobi (labeled "Beta" in the app). See [Compatible Pumps](install/build/requirements/devices/pump.md#compatible-pumps).
+- **CGMs:** Dexcom G6 / ONE, Dexcom G7 / ONE+ / Stelo, FreeStyle Libre 1 / 2 / 2 Plus (limited models), FreeStyle Libre 3 / 3 Plus, Eversense E3 / 365, Accu-Chek SmartGuide, and Syai Ultra, plus xDrip4iOS and Nightscout as glucose sources. See [Compatible CGM](install/build/requirements/devices/cgm.md).
+- **New in 1.1.0:**
+    - [Therapy Profiles](configuration/settings/therapy/therapy-profiles.md): several sets of therapy settings that you can switch between or schedule
+    - Direct connection to Dexcom G6 / ONE and G7 / ONE+ / Stelo sensors without the Dexcom app
+    - Tandem Mobi (Beta), Dexcom Stelo, and Syai Ultra support
+    - A new [Report a Problem](help/share-logs.md) screen for sharing logs or sending a private report to the Trio team
+- **Services:** [Nightscout](configuration/settings/services/nightscout.md), [Tidepool](configuration/settings/services/tidepool.md), and [Apple Health](configuration/settings/services/apple-health.md)
+
+Device support depends on model, region, and firmware. Always check the linked pages before you buy or switch devices.
+
 Before starting with Trio, you should evaluate all your closed-loop options, including:
 
 - Commercial systems
@@ -46,6 +59,6 @@ If you find yourself stuck, the community is here to help on [Discord](https://d
 - - -
 # Contribution
 
-Trio is built by a volunteer community. If you are interested in helping as a programmer, you can contribute to the [Trio](https://github.com/nightscout/Trio) or [Trio-Oref](https://github.com/nightscout/trio-oref) code base. Trio is written in Swift, and the Trio-Oref/OpenAPS algorithm is currently written in JS and is in the process of being converted into Swift.
+Trio is built by a volunteer community. If you are interested in helping as a programmer, you can contribute to the [Trio](https://github.com/nightscout/Trio) or [Trio-Oref](https://github.com/nightscout/trio-oref) code base. Trio is written in Swift. The Trio-Oref/OpenAPS algorithm was originally written in JavaScript, and the app now runs it as Swift code.
 
 You can also provide support in online support groups by sharing your own success and troubleshooting common errors.
