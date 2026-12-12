@@ -52,7 +52,7 @@ Here are some things to keep in mind after moving from iAPS to Trio v0.5+ in the
     !!! danger "Do not use a pump or cgm simulator"
         - Doing so will result in false data being stored and you will have to delete the app with all the data and reinstall before you can use it on a live pump.
         - This will also reset your 7-day waiting period for Dynamic ISF.
-        - [More information on simulator use](../settings/devices/pump.md?h=simulator#pump-simulator)
+        - [More information on simulator use](../settings/devices/pump.md#pump-simulator)
 
 - - -
 
@@ -212,27 +212,27 @@ The charts below will help you see which setting names or formats have changed, 
 
 | Trio Name | Setting Format <br> (example) | Location in Trio | iAPS Name | Setting Format <br> (example) | Location in iAPS |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [**Display Meal Presets**](../settings/features/bolus-calculator.md#display-meal-presets) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Display Meal Presets | ***No Equivalent Setting*** | N/A | N/A |
-| [**Recommended Bolus Percentage**](../settings/features/bolus-calculator.md#recommended-bolus-percentage) | percentage <br> (80%) | Settings → Features → Bolus Calculator → Recommended Bolus Percentage | **Override With a Factor Of** | decimal <br> (0.8) | Settings → Bolus Calculator → Override With A Factor Of |
-| [**Enable Reduced Bolus**](../settings/features/bolus-calculator.md#enable-reduced-bolus-option) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Enable Reduced Bolus | **Apply factor for fatty meals** | toggle <br> (On/Off) | Settings → Bolus Calculator → Apply factor for fatty meals |
-| [**Reduced Bolus Percentage**](../settings/features/bolus-calculator.md#reduced-bolus-percentage) | percentage <br> (30%) | Settings → Features → Bolus Calculator → Enable Reduced Bolus (ON) → Reduced Bolus Percentage | **Override With a Factor Of** | decimal <br> (0.7) | Settings → Bolus Calculator → Apply factor for fatty meals (ON) → Override With A Factor Of |
-| [**Enable Super Bolus**](../settings/features/bolus-calculator.md#enable-super-bolus-option) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Enable Super Bolus | ***No Equivalent Setting***  | N/A | N/A |
-| [**Super Bolus Percentage**](../settings/features/bolus-calculator.md#super-bolus-percentage) | percentage <br> (100%) | Settings → Features → Bolus Calculator → Enable Super Bolus (ON) → Super Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
-| [**Very Low Glucose Warning**](../settings/features/bolus-calculator.md#very-low-glucose-warning) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Very Low Glucose Warning | ***No Equivalent Setting***  | N/A | N/A |
+| [**Display Meal Presets**](../settings/features/bolus-calculator.md#display-meal-presets) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Display Meal Presets | ***No Equivalent Setting*** | N/A | N/A |
+| [**Recommended Bolus Percentage**](../settings/features/bolus-calculator.md#recommended-bolus-percentage) | percentage <br> (80%) | Settings → Features → Treatments → Bolus Calculator → Recommended Bolus Percentage | **Override With a Factor Of** | decimal <br> (0.8) | Settings → Bolus Calculator → Override With A Factor Of |
+| [**Enable Reduced Bolus Option**](../settings/features/bolus-calculator.md#enable-reduced-bolus-option) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Enable Reduced Bolus Option | **Apply factor for fatty meals** | toggle <br> (On/Off) | Settings → Bolus Calculator → Apply factor for fatty meals |
+| [**Reduced Bolus Percentage**](../settings/features/bolus-calculator.md#reduced-bolus-percentage) | percentage <br> (30%) | Settings → Features → Treatments → Bolus Calculator → Enable Reduced Bolus Option (ON) → Reduced Bolus Percentage | **Override With a Factor Of** | decimal <br> (0.7) | Settings → Bolus Calculator → Apply factor for fatty meals (ON) → Override With A Factor Of |
+| [**Enable Super Bolus Option**](../settings/features/bolus-calculator.md#enable-super-bolus-option) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Enable Super Bolus Option | ***No Equivalent Setting***  | N/A | N/A |
+| [**Super Bolus Percentage**](../settings/features/bolus-calculator.md#super-bolus-percentage) | percentage <br> (100%) | Settings → Features → Treatments → Bolus Calculator → Enable Super Bolus Option (ON) → Super Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
+| [**Very Low Glucose Warning**](../settings/features/bolus-calculator.md#very-low-glucose-warning) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Very Low Glucose Warning | ***No Equivalent Setting***  | N/A | N/A |
 
 #### [Meal Settings](../settings/features/meal-settings.md)
 
 | Trio Name | Setting Format <br> (example) | Location in Trio | iAPS Name | Setting Format <br> (example) | Location in iAPS |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [**Max Carbs**](../settings/features/meal-settings.md#max-carbs) | decimal <br> (250 g) | Settings → Meal Settings → Max Carbs | **Max Carbs** | decimal <br> (1,000) | Settings → OpenAPS → Max Carbs |
-| [**Max Protein**](../settings/features/meal-settings.md#max-protein) | decimal <br> (250 g) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Max Protein | ***No Equivalent Setting***  | N/A | N/A |
-| [**Max Fat**](../settings/features/meal-settings.md#max-fat) | decimal <br> (250 g) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Max Fat | ***No Equivalent Setting***  | N/A | N/A |
-| [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Meal Settings → Max Meal Absorption Time | ***No Equivalent Setting***  | N/A | N/A |
-| [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Meal Settings → Enable Fat and Protein Entries | **Display and allow Fat and Protein entries**  | toggle <br> (On/Off) | Settings → UI/UX → Display and allow Fat and Protein entries |
-| [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | **Delay in Minutes** | decimal <br> (60) | Settings → Fat and Protein Conversion → Delay In Minutes |
-| [**Maximum Duration**](../settings/features/meal-settings.md#maximum-duration) | decimal <br> (8 hr) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Maximum Duration | **Maximum Duration In Hours**| decimal <br> (8) | Settings → Fat and Protein Conversion → Maximum Duration in Hours |
-| [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | **Interval In Minutes** | decimal <br> (30) | Settings → Fat and Protein Conversion → Interval In Minutes |
-| [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | **Override With A Factor Of** | decimal <br> (0.5) | Settings → Fat and Protein Conversion → Override With A Factor Of |
+| [**Max Carbs**](../settings/features/meal-settings.md#max-carbs) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Max Carbs | **Max Carbs** | decimal <br> (1,000) | Settings → OpenAPS → Max Carbs |
+| [**Max Protein**](../settings/features/meal-settings.md#max-protein) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Max Protein | ***No Equivalent Setting***  | N/A | N/A |
+| [**Max Fat**](../settings/features/meal-settings.md#max-fat) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Max Fat | ***No Equivalent Setting***  | N/A | N/A |
+| [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Features → Treatments → Meal Settings → Max Meal Absorption Time | ***No Equivalent Setting***  | N/A | N/A |
+| [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries | **Display and allow Fat and Protein entries**  | toggle <br> (On/Off) | Settings → UI/UX → Display and allow Fat and Protein entries |
+| [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | **Delay in Minutes** | decimal <br> (60) | Settings → Fat and Protein Conversion → Delay In Minutes |
+| **Maximum Duration** | ***Removed in Trio 1.1.0*** | N/A | **Maximum Duration In Hours**| decimal <br> (8) | Settings → Fat and Protein Conversion → Maximum Duration in Hours |
+| [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | **Interval In Minutes** | decimal <br> (30) | Settings → Fat and Protein Conversion → Interval In Minutes |
+| [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | **Override With A Factor Of** | decimal <br> (0.5) | Settings → Fat and Protein Conversion → Override With A Factor Of |
 
 ### Other Notable Settings
 

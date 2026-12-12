@@ -53,7 +53,7 @@ Here are some things to keep in mind after moving from AndroidAPS to Trio 0.5+ i
 !!! danger "Do not use a pump or cgm simulator"
     - Doing so will result in false data being stored and you will have to delete the app with all the data and reinstall before you can use it on a live pump.
     - This will also reset your 7-day waiting period for Dynamic ISF.
-    - [More information on simulator use](../settings/devices/pump.md?h=simulator#pump-simulator)
+    - [More information on simulator use](../settings/devices/pump.md#pump-simulator)
 
 - - -
 
@@ -198,33 +198,33 @@ When you move your settings from AAPS to Trio, there are multiple settings that 
 
 | Trio Name | Setting Format <br> (example) | Location in Trio | AAPS Name | Setting Format <br> (example) | Location in AAPS |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [**Display Meal Presets**](../settings/features/bolus-calculator.md#display-meal-presets) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Display Meal Presets | **Quick Wizard** | N/A | Preferences → Overview → QuickWizard Settings → Add / edit Quick Wizard |
-| [**Recommended Bolus Percentage**](../settings/features/bolus-calculator.md#recommended-bolus-percentage) | percentage <br> (80%) | Settings → Features → Bolus Calculator → Recommended Bolus Percentage | **Deliver this part of bolus wizard result** | percentage <br> (100) | Preferences → Overview → Deliver this part of bolus wizard result |
-| [**Enable Reduced Bolus**](../settings/features/bolus-calculator.md#enable-reduced-bolus-option) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Enable Reduced Bolus | ***No Equivalent Setting*** | N/A | N/A |
-| [**Reduced Bolus Percentage**](../settings/features/bolus-calculator.md#reduced-bolus-percentage) | percentage <br> (30%) | Settings → Features → Bolus Calculator → Enable Reduced Bolus (ON) → Reduced Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
-| [**Enable Super Bolus**](../settings/features/bolus-calculator.md#enable-super-bolus-option) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Enable Super Bolus | **Enable super bolus functionality in wizard**  | toggle <br> (On/Off) | Preferences → Overview → Advanced → Enable super bolus functionality in wizard |
-| [**Super Bolus Percentage**](../settings/features/bolus-calculator.md#super-bolus-percentage) | percentage <br> (100%) | Settings → Features → Bolus Calculator → Enable Super Bolus (ON) → Super Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
-| [**Very Low Glucose Warning**](../settings/features/bolus-calculator.md#very-low-glucose-warning) | toggle <br> (On/Off) | Settings → Features → Bolus Calculator → Very Low Glucose Warning | ***No Equivalent Setting*** | N/A | N/A |
+| [**Display Meal Presets**](../settings/features/bolus-calculator.md#display-meal-presets) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Display Meal Presets | **Quick Wizard** | N/A | Preferences → Overview → QuickWizard Settings → Add / edit Quick Wizard |
+| [**Recommended Bolus Percentage**](../settings/features/bolus-calculator.md#recommended-bolus-percentage) | percentage <br> (80%) | Settings → Features → Treatments → Bolus Calculator → Recommended Bolus Percentage | **Deliver this part of bolus wizard result** | percentage <br> (100) | Preferences → Overview → Deliver this part of bolus wizard result |
+| [**Enable Reduced Bolus Option**](../settings/features/bolus-calculator.md#enable-reduced-bolus-option) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Enable Reduced Bolus Option | ***No Equivalent Setting*** | N/A | N/A |
+| [**Reduced Bolus Percentage**](../settings/features/bolus-calculator.md#reduced-bolus-percentage) | percentage <br> (30%) | Settings → Features → Treatments → Bolus Calculator → Enable Reduced Bolus Option (ON) → Reduced Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
+| [**Enable Super Bolus Option**](../settings/features/bolus-calculator.md#enable-super-bolus-option) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Enable Super Bolus Option | **Enable super bolus functionality in wizard**  | toggle <br> (On/Off) | Preferences → Overview → Advanced → Enable super bolus functionality in wizard |
+| [**Super Bolus Percentage**](../settings/features/bolus-calculator.md#super-bolus-percentage) | percentage <br> (100%) | Settings → Features → Treatments → Bolus Calculator → Enable Super Bolus Option (ON) → Super Bolus Percentage | ***No Equivalent Setting*** | N/A | N/A |
+| [**Very Low Glucose Warning**](../settings/features/bolus-calculator.md#very-low-glucose-warning) | toggle <br> (On/Off) | Settings → Features → Treatments → Bolus Calculator → Very Low Glucose Warning | ***No Equivalent Setting*** | N/A | N/A |
 
 #### [Meal Settings](../settings/features/meal-settings.md)
 
 | Trio Name | Setting Format <br> (example) | Location in Trio | AAPS Name | Setting Format <br> (example) | Location in AAPS |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [**Max Carbs**](../settings/features/meal-settings.md#max-carbs) | decimal <br> (250 g) | Settings → Meal Settings → Max Carbs | **Max allowed carbs** | decimal <br> (100) | Preferences → Treatments safety → Max allowed carbs |
-| [**Max Protein**](../settings/features/meal-settings.md#max-protein) | decimal <br> (250 g) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Max Protein | ***No Equivalent Setting*** | N/A | N/A |
-| [**Max Fat**](../settings/features/meal-settings.md#max-fat) | decimal <br> (250 g) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Max Fat | ***No Equivalent Setting*** | N/A | N/A |
-| [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Meal Settings → Max Meal Absorption Time | **Meal max absorption time** | decimal <br> (6) | Preferences → Absorption Settings → Advanced → Meal max absorption time |
-| [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Meal Settings → Enable Fat and Protein Entries | ***No Equivalent Setting*** | N/A | N/A |
-| [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | ***No Equivalent Setting*** | N/A | N/A |
-| [**Maximum Duration**](../settings/features/meal-settings.md#maximum-duration) | decimal <br> (8 hr) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Maximum Duration | ***No Equivalent Setting*** | N/A | N/A |
-| [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | ***No Equivalent Setting*** | N/A | N/A |
-| [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | ***No Equivalent Setting*** | N/A | N/A |
+| [**Max Carbs**](../settings/features/meal-settings.md#max-carbs) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Max Carbs | **Max allowed carbs** | decimal <br> (100) | Preferences → Treatments safety → Max allowed carbs |
+| [**Max Protein**](../settings/features/meal-settings.md#max-protein) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Max Protein | ***No Equivalent Setting*** | N/A | N/A |
+| [**Max Fat**](../settings/features/meal-settings.md#max-fat) | decimal <br> (250 g) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Max Fat | ***No Equivalent Setting*** | N/A | N/A |
+| [**Max Meal Absorption Time**](../settings/features/meal-settings.md#max-meal-absorption-time) | decimal <br> (6 hr) | Settings → Features → Treatments → Meal Settings → Max Meal Absorption Time | **Meal max absorption time** | decimal <br> (6) | Preferences → Absorption Settings → Advanced → Meal max absorption time |
+| [**Enable Fat and Protein Entries**](../settings/features/meal-settings.md#enable-fat-and-protein-entries) | toggle <br> (On/Off) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries | ***No Equivalent Setting*** | N/A | N/A |
+| [**Fat and Protein Delay**](../settings/features/meal-settings.md#fat-and-protein-delay) | decimal <br> (60 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Delay | ***No Equivalent Setting*** | N/A | N/A |
+| **Maximum Duration** | ***Removed in Trio 1.1.0*** | N/A | ***No Equivalent Setting*** | N/A | N/A |
+| [**Spread Interval**](../settings/features/meal-settings.md#spread-interval) | decimal <br> (30 min) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Spread Interval | ***No Equivalent Setting*** | N/A | N/A |
+| [**Fat and Protein Percentage**](../settings/features/meal-settings.md#fat-and-protein-percentage) | percentage <br> (50%) | Settings → Features → Treatments → Meal Settings → Enable Fat and Protein Entries (ON) → Fat and Protein Percentage | ***No Equivalent Setting*** | N/A | N/A |
 
 ### Other Notable Settings
 
 | Trio Name | Setting Format <br> (example) | Location in Trio | AAPS Name | Setting Format <br> (example) | Location in AAPS |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **Smooth Glucose Value** | toggle <br> (On/Off) | Settings → Devices → CGM → Smooth Glucose Value | **Smoothing** | selection <br> (No smoothing / Exponential smoothing / Average smoothing) | Config Builder → Smoothing |
+| **Smooth Glucose Value** | toggle <br> (On/Off) | Settings → Devices → Continuous Glucose Monitor → Smooth Glucose Value | **Smoothing** | selection <br> (No smoothing / Exponential smoothing / Average smoothing) | Config Builder → Smoothing |
 
 !!! note "Custom Automations"
     Trio does not offer certain custom automations that are available in AAPS, such as automating a hypo temp target when glucose drops below a certain value.

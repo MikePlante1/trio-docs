@@ -7,7 +7,7 @@
     
     - Pump site changes can temporarily impact control. 
     - Pump site failures can negatively impact control for hours.  
-      Turn off closed loop when failure is discovered, and only turn it back on when a new pump is installed.
+      Switch the [Dosing Mode](../configuration/settings/closed-loop.md#dosing-modes) to **Open Loop** when failure is discovered, and only switch back to **Closed Loop** when a new pump site is in place.
 
 ### Site Change
 

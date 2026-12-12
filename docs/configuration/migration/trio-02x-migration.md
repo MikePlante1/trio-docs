@@ -77,7 +77,7 @@ Here are some things to keep in mind after upgrading from Trio 0.2 to Trio 0.5 (
 !!! danger "Do not use a pump or cgm simulator"
     - Doing so will result in false data being stored and you will have to delete the app with all the data and reinstall before you can use it on a live pump.
     - This will also reset your 7-day waiting period for Dynamic ISF.
-    - [More information on simulator use](../settings/devices/pump.md/?h=simulator#pump-simulator)
+    - [More information on simulator use](../settings/devices/pump.md#pump-simulator)
 
 - - -
 
