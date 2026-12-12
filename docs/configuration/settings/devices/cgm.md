@@ -413,7 +413,7 @@ A fingerstick value that you enter by hand does not replace or block CGM reading
 
 ### Share CGM Logs
 
-For CGMs that Trio connects to itself (all choices except Nightscout as CGM, xDrip4iOS, and Glucose Simulator), the CGM settings screen shows "Share CGM Logs". It creates one file you can send when asking for help. Logs can contain health data and device identifiers, so share them only with people you trust.
+For CGMs that Trio connects to itself (all choices except Nightscout as CGM, xDrip4iOS, and Glucose Simulator), the CGM settings screen shows "Share CGM Logs". It creates one file you can send when asking for help. Logs can contain health data and device identifiers, so share them only with people you trust. To share all of Trio's logs, see [Share Logs](../../../help/share-logs.md).
 
 ### Libre Calibrations
 

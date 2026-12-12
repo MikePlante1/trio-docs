@@ -140,7 +140,7 @@ This only applies when the watch is reading your sensor itself. See [Read on App
 
 When this is on, the watch reports its battery level, and whether it is charging, to the iPhone. Trio adds this to the device status it uploads to Nightscout, where follower apps can show it.
 
-It is off by default because anyone who can see your Nightscout site can see it too.
+It is off by default because anyone who can see your Nightscout site can see it too. See [Nightscout](../services/nightscout.md).
 
 #### Read on Apple Watch
 
