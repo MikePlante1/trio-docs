@@ -8,7 +8,7 @@ You may notice a few different alerts and warnings in regards to notifications. 
 === "Notifications ON"
     You are good to go! Your notifications are turned on. Proceed to the options on the app screen to customize your alarms and notifications.
     
-    ![Notifications On](img/notifications-on.PNG){ width="200px" }
+    ![Notifications On](img/notifications-on.PNG){ width="300px" }
     {align=center}
     
 === "Notifications OFF"
@@ -136,6 +136,9 @@ Dismissing an alarm never switches it off for good. It snoozes **only that kind 
 ## Glucose Alarms
 
 **Settings > Notifications > Glucose Alarms** lists every glucose alarm Trio can raise. Alarms are grouped under **Enabled**, **Disabled** and, when it applies, **Handled by CGM App**.
+
+![Glucose Alarms with their default settings](img/glucose-alarms.png){ width="300px" }
+{align=center}
 
 Trio comes with one alarm of each type:
 
