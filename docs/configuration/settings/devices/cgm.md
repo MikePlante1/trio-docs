@@ -168,7 +168,7 @@ If you turn on "Upload Watch Readings to Nightscout" (`Settings` > `Devices` > `
 
 ### Dexcom G7 / ONE+ / Stelo
 
-Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone. For a Stelo sensor, follow the same steps. Wherever this section says "the Dexcom app", it means the Stelo app.
+Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone.
 
 !!! warning "Stelo is labeled for people who do not use insulin"
     Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery. Read the [Stelo requirements](../../../install/build/requirements/devices/cgm.md#dexcom-stelo) before you start.
