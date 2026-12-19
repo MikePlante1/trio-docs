@@ -18,7 +18,7 @@ The in-app menu groups the choices by manufacturer, in this order:
 | Abbott | FreeStyle Libre 1 / 2 / 2+ | [FreeStyle Libre 1 / 2 / 2 Plus](#freestyle-libre-1-2-2-plus) |
 | Abbott | FreeStyle Libre 3 / 3+ | [FreeStyle Libre 3 / 3 Plus](#freestyle-libre-3-3-plus) |
 | Dexcom | Dexcom G6 / ONE | [Dexcom G6 / ONE](#dexcom-g6-one) |
-| Dexcom | Dexcom G7 / ONE+ / Stelo | [Dexcom G7 / ONE+](#dexcom-g7-one) and [Dexcom Stelo](#dexcom-stelo) |
+| Dexcom | Dexcom G7 / ONE+ / Stelo | [Dexcom G7 / ONE+ / Stelo](#dexcom-g7-one-stelo) |
 | Roche | Accu-Chek SmartGuide | [Accu-Chek SmartGuide](#accu-chek-smartguide) |
 | Senseonics | Eversense (E3, E365) | [Eversense E3 / 365](#eversense-e3-365) |
 | Syai | Syai Ultra | [Syai Ultra](#syai-ultra) |
@@ -166,9 +166,12 @@ If you turn on "Upload Watch Readings to Nightscout" (`Settings` > `Devices` > `
 
 - - -
 
-### Dexcom G7 / ONE+
+### Dexcom G7 / ONE+ / Stelo
 
-In the in-app menu, this CGM is listed as "Dexcom G7 / ONE+ / Stelo". Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone. The same menu entry is used for [Dexcom Stelo](#dexcom-stelo).
+Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone. For a Stelo sensor, follow the same steps. Wherever this section says "the Dexcom app", it means the Stelo app.
+
+!!! warning "Stelo is labeled for people who do not use insulin"
+    Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery. Read the [Stelo requirements](../../../install/build/requirements/devices/cgm.md#dexcom-stelo) before you start.
 
 Trio offers two ways to get readings:
 
@@ -248,13 +251,6 @@ From `Settings` > `Devices` > `Continuous Glucose Monitor` in direct mode:
 
 !!! info "Sensor Issue"
     If the sensor reports a temporary problem, Trio shows "Sensor Issue" and receives no glucose readings. Readings usually come back on their own, which can take up to 3 hours, and you do not need to remove the sensor. Use a blood glucose meter for treatment decisions until they do.
-
-#### Dexcom Stelo
-
-!!! warning "Stelo is labeled for people who do not use insulin"
-    Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery. Read the [Stelo requirements](../../../install/build/requirements/devices/cgm.md#dexcom-stelo) before you start.
-
-Select "Dexcom G7 / ONE+ / Stelo" and follow the [steps above](#dexcom-g7-one). Both ways work with Stelo: pair the sensor directly (the Stelo app must be removed), or keep reading through the Stelo app.
 
 - - -
 

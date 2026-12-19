@@ -45,7 +45,7 @@ In the in-app menu, this CGM is listed as "Dexcom G7 / ONE+ / Stelo". Trio offer
 - **Pair the sensor directly.** Trio connects to the sensor itself, using the 4-digit pairing code printed on the sensor applicator, and the Dexcom app is not needed. The Dexcom G7, ONE+, or Stelo app must be removed from the phone (deleted or offloaded) and stay off, because a sensor works with only one app at a time. Trio then issues the glucose and sensor alerts, and can upload to Dexcom Share so followers keep seeing your glucose in the Dexcom Follow app.
 - **Use with the Dexcom app instead.** Trio reads from the Dexcom app on the same phone, as earlier versions of Trio did. The Dexcom app must stay installed. When a new sensor is started in the Dexcom app, Trio automatically starts reading it.
 
-See [Dexcom G7 / ONE+ setup](../../../../configuration/settings/devices/cgm.md#dexcom-g7-one) for the steps.
+See [Dexcom G7 / ONE+ / Stelo setup](../../../../configuration/settings/devices/cgm.md#dexcom-g7-one-stelo) for the steps.
 
 !!! warning "Direct pairing changes who alerts you"
     When Trio is paired with the sensor directly, the Dexcom app's alerts no longer reach you. Set up Trio's own [Glucose Alarm Limits](../../../../configuration/settings/notifications/trio-notifications.md#glucose-alarm-limits) and check that iOS lets Trio's notifications through before you rely on this CGM.
