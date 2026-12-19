@@ -173,6 +173,13 @@ Trio can connect to the sensor directly, so the Dexcom app is not needed, or it 
 !!! warning "Stelo is labeled for people who do not use insulin"
     Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery. Read the [Stelo requirements](../../../install/build/requirements/devices/cgm.md#dexcom-stelo) before you start.
 
+The Stelo app is designed for people who do not use insulin. It shows a narrower glucose range, updates less often, does not have real-time high and low alarms, and does not support Dexcom Follow. These limits come from the Stelo app, not the sensor. Trio reads the sensor itself, in both modes, so with Trio you get:
+
+- glucose readings from 40 to 400 mg/dL (2.2 to 22.2 mmol/L)
+- a new reading every 5 minutes
+- Trio's own [glucose alarms](../notifications/trio-notifications.md#glucose-alarm-limits)
+- sharing through [Nightscout](../services/nightscout.md)
+
 Trio offers two ways to get readings:
 
 | | Pair Sensor (direct) | Use with the Dexcom App Instead |
