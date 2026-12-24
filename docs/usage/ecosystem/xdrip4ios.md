@@ -27,9 +27,11 @@
 3. In *Trio*, go to `Settings` > `Devices` > `Continuous Glucose Monitor` and select `xDrip4iOS`.
 4. Check that the glucose value and the time of the latest reading in *Trio* match *xDrip4iOS* before you rely on them.
 
+With *xDrip4iOS* version 7.0.0 or newer, *Trio* also shows sensor details such as sensor state and time remaining.
+
 ## Heartbeat: What Keeps Trio Looping
 
-*Trio* needs a regular signal, called a heartbeat, to wake up and run a loop cycle while the phone is locked or *Trio* is in the background. *Trio*'s xDrip4iOS screen says so too: a heartbeat is required for closed loop.
+*Trio* needs a regular signal, called a heartbeat, to wake up and run a loop cycle while the phone is locked or *Trio* is in the background. A heartbeat is required for closed loop.
 
 With *xDrip4iOS*, the heartbeat works like this:
 
@@ -40,21 +42,6 @@ There is nothing to turn on in *Trio* for the heartbeat. The `Heartbeat` option 
 
 !!! warning "Check that Trio is looping"
     After setup, lock your phone for a while, then confirm in *Trio* that loop cycles kept running. If **Heartbeat** shows **Not used** on *Trio*'s xDrip4iOS screen, do not expect *Trio* to loop reliably in the background.
-
-## What Trio shows from xDrip4iOS
-
-When *xDrip4iOS* is your CGM source, *Trio* shows the information *xDrip4iOS* shares with it. In *Trio*, open `Settings` > `Devices` > `Continuous Glucose Monitor` and tap "xDrip4iOS".
-
-* **Data Source:** the sensor or service *xDrip4iOS* reads from, and whether *xDrip4iOS* runs as "Master" or "Follower".
-* **Heartbeat:** "Enabled" or "Not used". See [Heartbeat](#heartbeat-what-keeps-trio-looping) above.
-* **Sensor:** sensor state, type, start and expiry dates, time remaining, transmitter ID, and battery, when *xDrip4iOS* provides them.
-* **Readings:** the latest reading and a "History" list of recent readings.
-
-Sensor status from *xDrip4iOS*, such as warm-up, expiry, a stopped or failed sensor, and calibration or quality warnings, also appears on *Trio*'s home screen.
-
-This information needs *xDrip4iOS* version 7.0.0 or newer. With an older version, *Trio* still receives glucose readings but shows less detail.
-
-See [CGM settings](../../configuration/settings/devices/cgm.md#xdrip4ios) for more.
 
 ## Troubleshooting
 

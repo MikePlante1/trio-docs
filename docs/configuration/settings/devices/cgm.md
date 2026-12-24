@@ -11,8 +11,6 @@ The first step in setting up your continuous glucose monitor (CGM) on Trio is to
 ## Step 2: Select Your CGM
 Select your CGM from the in-app menu and from the options below for step by step instructions. The links below will guide you through the connection instructions for your specific CGM:  
 
-The in-app menu groups the choices by manufacturer, in this order:
-
 | Section in the menu | Name in the menu | Instructions |
 |---|---|---|
 | Abbott | FreeStyle Libre 1 / 2 / 2+ | [FreeStyle Libre 1 / 2 / 2 Plus](#freestyle-libre-1-2-2-plus) |
@@ -140,101 +138,64 @@ When Trio listens to the Dexcom app, calibrate in the Dexcom app.
 
 ### Dexcom G7 / ONE+ / Stelo
 
-Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone.
-
-!!! warning "Stelo is labeled for people who do not use insulin"
-    Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery. Read the [Stelo requirements](../../../install/build/requirements/devices/cgm.md#dexcom-stelo) before you start.
-
-The Stelo app is designed for people who do not use insulin. It shows a narrower glucose range, updates less often, does not have real-time high and low alarms, and does not support Dexcom Follow. These limits come from the Stelo app, not the sensor. Trio reads the sensor itself, in both modes, so with Trio you get:
-
-- glucose readings from 40 to 400 mg/dL (2.2 to 22.2 mmol/L)
-- a new reading every 5 minutes
-- Trio's own [glucose alarms](../notifications/trio-notifications.md#glucose-alarm-limits)
-- sharing through [Nightscout](../services/nightscout.md)
-
-Trio offers two ways to get readings:
+Trio can connect to the sensor directly, so the Dexcom app is not needed, or it can read glucose from the Dexcom app on the same phone. You choose one during setup and can switch later.
 
 | | Pair Sensor (direct) | Use with the Dexcom App Instead |
 |---|---|---|
-| Dexcom app on the phone | Must be removed, and must stay off | Must stay installed |
+| Dexcom app on the phone | Must be removed, and must stay off | Must stay installed and keep running the sensor |
 | What you need | The 4-digit pairing code printed on the sensor applicator | A sensor already running in the Dexcom app |
 | Who alerts you | Trio | The Dexcom app |
-| Dexcom Share / Follow | Trio can upload to Dexcom Share (optional sign-in) | The Dexcom app uploads, as usual |
+| Dexcom Share / Follow / Clarity | Trio can upload to Dexcom Share (optional sign-in), but nothing reaches Clarity | The Dexcom app uploads, as usual |
 
-You can switch between the two later from the CGM settings screen.
+!!! warning "In direct mode, alerts come from Trio"
+    The Dexcom app's alerts will not reach you, and your Dexcom alert settings are not carried over. Before you rely on Trio's alerts, review your [Glucose Alarm Limits](../notifications/trio-notifications.md#glucose-alarm-limits) and check that iOS lets Trio's notifications through.
 
 !!! warning "A sensor works with only one app at a time"
     In direct mode, Trio is the only app talking to the sensor. Do not let the Dexcom G7, ONE+, or Stelo app use the sensor while it is paired directly to the Trio app.
 
+!!! warning "Stelo is labeled for people who do not use insulin"
+    Dexcom sells Stelo over the counter and labels it for adults who do not use insulin. Talk with your care team before using Stelo readings for automated insulin delivery.
+
+The Stelo app shows a narrower glucose range, updates less often, and does not have real-time high and low alarms or Dexcom Follow. These limits come from the app, not the sensor. With Trio, you get readings from 40 to 400 mg/dL (2.2 to 22.2 mmol/L) every 5 minutes, Trio's own alarms, and sharing through [Nightscout](../services/nightscout.md).
+
 **Step 3**
 Tap "Pair Sensor" to connect to the sensor directly, or "Use with the Dexcom App Instead".
 
-!!! info "If you chose Use with the Dexcom App Instead"
-    Use this if you are already wearing a sensor and do not have its pairing code. Trio reads glucose from the Dexcom app's session. This is how earlier versions of Trio read the G7 and ONE+. The Dexcom app must stay installed and keep running the sensor, and its alerts and Dexcom Share uploads continue as before. When you start a new sensor in the Dexcom app, Trio will automatically pick it up. Skip to Step 11.
+If you use the Dexcom app, skip to Step 8. When you start a new sensor in the Dexcom app, Trio will automatically pick it up.
 
-    While in this mode, the CGM settings screen shows "Direct Connection Available (Optional)" with a "Pair Sensor Directly" button, if you later want to switch to direct mode. If the Dexcom app is missing, the screen shows "Dexcom App Not Found" and Trio cannot read glucose until you reinstall the Dexcom app or pair the sensor directly.
+**Step 4 (Direct only)**
+If the Dexcom G7, ONE+, or Stelo app is on the phone, delete it, or offload it in iOS `Settings` > `General` > `iPhone Storage`. Then tap "I've Removed It".
 
-**Step 4 (Direct only, if the Dexcom app is on the phone)**
-If the Dexcom G7, ONE+, or Stelo app is installed, Trio shows "Before You Pair". Delete the app, or offload it in iOS `Settings` > `General` > `iPhone Storage` (offloading keeps its data, so reinstalling restores it). Your readings stay in the Dexcom cloud. Then tap "I've Removed It".
-
-If the Dexcom app has already used the sensor you are pairing, wait about 15 minutes after it last connected before you pair. A sensor the Dexcom app has never used can be paired right away.
+If the Dexcom app has already used the sensor you are pairing, wait about 15 minutes after it last connected before you pair.
 
 **Step 5 (Direct only)**
-For a new sensor, Trio shows "Apply the Sensor", with optional step-by-step instructions under "How to Apply a Sensor". Inserting the sensor starts its session on its own. Keep the applicator: the 4-digit pairing code is printed on it. Tap "Sensor Is On, Continue".
+If the sensor is new, apply it and keep the applicator, because the pairing code is printed on it. Then tap "Scan Applicator", or tap "Enter Code by Hand" and type the 4-digit code.
 
-**Step 6 (Direct only, when moving a sensor off the Dexcom app)**
-If you are moving a sensor that the Dexcom app was running, Trio explains that alerts now come from Trio:
+**Step 6 (Direct only)**
+Wait for Trio to find the sensor. If iOS asks to pair with the sensor, tap "Pair". When "Sensor Paired" appears, readings arrive every 5 minutes once the sensor's warmup ends.
 
-- High, low, and urgent low glucose alerts follow Trio's own settings. Review your [Glucose Alarm Limits](../notifications/trio-notifications.md#glucose-alarm-limits) so they match what you had in the Dexcom app.
-- Trio raises sensor alerts itself: sensor expiring (24 hours and again 2 hours before), sensor expired, and sensor failed.
-- Other alerts you set up in the Dexcom app, such as rising or falling rate alerts, are not carried over.
+**Step 7 (Direct only, optional)**
+Sign in to Dexcom Share if you want your followers to keep seeing your glucose in the Dexcom Follow app, or tap "Not Now".
 
-Trio then shows whether notifications, Critical Alerts, and Time Sensitive Notifications are turned on, and links to iOS Settings for anything that is off. If your build of Trio cannot use Critical Alerts, turn on Time Sensitive Notifications for Trio, allow Trio in each Focus you use, and keep your ringer on, so alerts still reach you.
-
-**Step 7 (Direct only)**
-Tap "Scan Applicator" to scan the barcode on the sensor applicator with your camera, or tap "Enter Code by Hand" and type the 4-digit code. Scanning also reads the sensor's serial number, so Trio connects to your sensor and ignores other Dexcom sensors nearby.
-
-**Step 8 (Direct only)**
-Trio looks for the sensor. If iOS asks to pair with the sensor, tap "Pair". If Trio cannot find it, tap "Try Again", or "Change Code" if the code may be wrong.
-
-**Step 9 (Direct only)**
-When "Sensor Paired" appears, Trio is connected to the sensor directly. Readings arrive every 5 minutes after the sensor's warm-up.
-
-**Step 10 (Direct only, optional)**
-On first setup, Trio offers to sign in to Dexcom Share so your followers keep seeing your glucose in the Dexcom Follow app without the Dexcom app on this phone. Sign in with the Dexcom account that owns the sensor, or tap "Not Now".
-
-**Step 11**
+**Step 8**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
 
-#### Changing sensors and modes later
+#### Changing sensors and modes
 
-From `Settings` > `Devices` > `Continuous Glucose Monitor` in direct mode:
+Open `Settings` > `Devices` > `Continuous Glucose Monitor` and tap your CGM.
 
-- **Pair New Sensor:** pairs the next sensor with its code. Trio switches to the new sensor right away, even if it is still warming up.
-- **Stop Current Sensor:** Trio stops reading the sensor. Pair a new sensor to get readings again.
-- **Dexcom Share:** tap "Sign In to Dexcom Share" or "Sign Out" at any time. Trio uploads to Dexcom Share only in direct mode.
-- **Delete CGM:** Trio stops reading the sensor. The sensor stays reserved for this phone for about 15 minutes. To use it with another app, wait that long, then forget the sensor in iOS `Settings` > `Bluetooth` before you pair it there.
-- **Use with the Dexcom App Instead:** Trio lets go of the sensor and reads through the Dexcom app again. Glucose and sensor alerts then come from the Dexcom app, and Trio stops uploading to Dexcom Share. Install the Dexcom app, sign in, and add the sensor with its 4-digit pairing code. The sensor may take up to 15 minutes to accept the Dexcom app.
+- **New sensor (Direct mode):** tap "Pair New Sensor". Trio switches to the new sensor right away, even if it is still warming up.
+- **Switch to the Dexcom app:** tap "Use with the Dexcom App Instead", then add the sensor in the Dexcom app with its 4-digit pairing code. The sensor may take up to 15 minutes to accept the Dexcom app. Alerts then come from the Dexcom app.
+- **Switch to direct mode:** tap "Pair Sensor Directly".
 
-!!! info "Calibration"
-    G7, ONE+, and Stelo sensors are factory calibrated and do not need calibrating. In direct mode, Trio offers calibration with a blood glucose meter, but only calibrate when glucose is steady, the sensor is more than a day old, and a small difference has lasted for hours and been confirmed with more than one fingerstick. A large difference is a reason for caution, not for calibrating. If it does not go away, replace the sensor. Read Trio's on-screen guidance before you calibrate.
+#### Calibration (Direct mode)
 
-!!! info "Read on Apple Watch"
-    When a paired Apple Watch has the Trio watch app installed, the CGM settings screen can show a "Read on Apple Watch" switch. The watch then reads the sensor itself, so readings continue on the watch when your phone is not nearby.
-
-    The watch uses the sensor's watch connection, so the Dexcom watch app cannot read the sensor at the same time. If Trio reads through the Dexcom app, you also enter the sensor's 4-digit pairing code here.
-
-    The watch shows the readings it takes itself and uses them for its own glucose alarms, but it does **not** send them to Trio on the iPhone, so Trio does not dose from them.
-
-    If you turn on "Upload Watch Readings to Nightscout" (`Settings` > `Devices` > `Smart Watch` > `Apple Watch`, off by default), the watch uploads its readings to [Nightscout](../services/nightscout.md) while your iPhone is not getting readings, so your followers still see them. The watch needs internet for this, through your iPhone, Wi-Fi or cellular.
-
-!!! info "Sensor Issue"
-    If the sensor reports a temporary problem, Trio shows "Sensor Issue" and receives no glucose readings. Readings usually come back on their own, which can take up to 3 hours, and you do not need to remove the sensor. Use a blood glucose meter for treatment decisions until they do.
+G7, ONE+, and Stelo sensors are factory calibrated and do not need calibrating. If you do calibrate in Trio, read the on-screen guidance first. A large difference from your meter is a reason for caution, not for calibrating. If it does not go away, replace the sensor.
 
 - - -
 
 ### FreeStyle Libre 1 / 2 / 2 Plus
-This option can be used to pair a compatible Libre 1, Libre 2, or Libre 2 Plus sensor directly to Trio without going through a separate app like xDrip4iOS. In the in-app menu, it is listed as "FreeStyle Libre 1 / 2 / 2+". For Libre 3 and Libre 3 Plus sensors, see [FreeStyle Libre 3 / 3 Plus](#freestyle-libre-3-3-plus) instead.
+This option can be used to pair a compatible Libre 1, Libre 2, or Libre 2 Plus sensor directly to Trio without going through a separate app like xDrip4iOS. For Libre 3 and Libre 3 Plus sensors, see [FreeStyle Libre 3 / 3 Plus](#freestyle-libre-3-3-plus) instead.
 
 **Step 3**
 Tap "Libre 2 Direct" to use Libre 2 sensors or "Bluetooth Transmitters" to use Libre 1 sensors with a Miao Miao or other 3rd party transmitter.
@@ -261,12 +222,10 @@ Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../.
 
 ### FreeStyle Libre 3 / 3 Plus
 
-!!! warning "Trio starts the sensor, and only one app can read it"
-    Trio starts (activates) the sensor itself while pairing, so pair a new sensor that you have not started in another app.
-    A Libre 3 sensor answers only to the app that started it. A sensor you start in Trio can no longer be read by the FreeStyle Libre 3 app, and a sensor you already started in the FreeStyle Libre 3 app cannot be paired to Trio.
+!!! warning "Only one app can read the sensor"
+    Pair a new sensor that you have not started in another app. A sensor you start in Trio can no longer be read by the FreeStyle Libre 3 app, and a sensor you already started in the FreeStyle Libre 3 app cannot be paired to Trio.
 
 !!! warning "The FreeStyle Libre 3 app's alarms will not reach you"
-    Because Trio reads the sensor directly, the FreeStyle Libre 3 app's low and high glucose alarms are not active while the sensor is paired to Trio.
     Set up Trio's own [Glucose Alarm Limits](../notifications/trio-notifications.md#glucose-alarm-limits) before you rely on this CGM, and consider a remote monitoring option such as Nightscout so someone else can see a low or high that you miss.
 
 !!! warning "Wait until warm-up is completed"
@@ -287,12 +246,12 @@ Tap "Start pairing", then hold the back of your phone against the sensor and kee
 <!-- TODO: add screenshot of the Scan new Sensor screen -->
 
 **Step 5**
-Wait for Trio to finish pairing. Trio starts the sensor, connects to it over Bluetooth, and then receives a glucose reading every 5 minutes once warm-up is finished.
+Wait for Trio to finish pairing. Trio then receives a glucose reading every 5 minutes once warm-up is finished.
 
 <!-- TODO: add screenshot of the pairing progress screen -->
 
 **Step 6**
-Write down your Receiver ID, which you will find in the Debug Info section of the Libre 3 CGM settings page. The Receiver ID is the identifier the sensor remembers Trio by, and it is the only way to re-pair a sensor that is already running, for example after you delete the CGM from Trio or reinstall the app. To use it, tap "Recover existing sensor" on the pairing screen and enter the ID. When you re-pair a sensor that is already running, Trio shows "Stabilizing" for a while and does not display glucose readings the sensor itself flags as unreliable.
+Write down your Receiver ID, which you will find in the Debug Info section of the Libre 3 CGM settings page. You need it to re-pair a sensor that is already running, for example after you delete the CGM from Trio or reinstall the app. To use it, tap "Recover existing sensor" on the pairing screen and enter the ID.
 
 **Step 7**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
@@ -329,14 +288,14 @@ Select whether you want to pair the Eversense E3 or the Eversense 365.
 {align=center}
 
 **Step 4 (only for Eversense 365)**
-Log in using your Eversense account. If you do not have an accunt or you forgot your password, the appropriate links are included in this step.
+Log in using your Eversense account. If you do not have an account or you forgot your password, the appropriate links are included in this step.
 
 ![Eversense Account login](img/2_eversense_account_login.PNG){ width="300px" }
 {align=center}
 
 **Step 5**
 Now put your Eversense transmitter in pairing mode (done by tapping the button 3 times), and wait till your Serial Number shows up on screen.
-Click on the found transmitter, accept the pairing prompt (if show), and wait untill the pairing process is completed!
+Click on the found transmitter, accept the pairing prompt (if shown), and wait until the pairing process is completed!
 
 ![Eversense Transmitter scanning](img/3_eversense_transmitter_scanning.PNG){ width="300px" }
 {align=center}
@@ -378,17 +337,16 @@ Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../.
 
 ### Syai Ultra
 
-Read the [Syai Ultra requirements](../../../install/build/requirements/devices/cgm.md#syai-ultra) before you start.
-
 !!! warning "Do not use the Syai app and Trio at the same time"
     The sensor talks to only one device at a time. Stay signed out of the official Syai app while Trio is using the sensor.
 
+You need a Syai account, internet access, and a new sensor. A sensor that was already activated in the Syai app cannot be paired to Trio.
+
 **Step 3**
-Apply the sensor and sign in to your Syai account. You need internet access, because Trio gets the sensor's calibration from Syai while pairing.
+Apply the sensor and sign in to your Syai account.
 
 **Step 4**
 Scan the QR code on the sensor applicator, or search for sensors nearby, and follow the prompts to activate the sensor.
-During setup, Trio also asks whether to share with Syai the same usage data the official Syai app would send. You can change this later in the Syai Account settings.
 
 **Step 5**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
@@ -405,72 +363,44 @@ Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../.
     - A Glucose Simulator should **NEVER** be used with a live pump connected to a living person or pet.
     - **Only use a Glucose Simulator if you understand the conditions above.**
 
-**Step 2**
-Selecting "Glucose Simulator" opens its screen. The simulator creates a wave-like glucose pattern. It is not affected by any insulin or carb entries, and it is not used as a heartbeat. You can adjust the pattern ("Center Value", "Amplitude", "Period", "Noise"), turn on "Produce Stale Values", pick a "Sensor Lifecycle Scenario" to preview how sensor status looks on the home screen, or tap "Reset to Defaults". Tap "Close" when you are done.
-
 **Step 3**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
 
 - - -
 
 ### Nightscout as CGM
-While using Nightscout as a CGM is an option, it should be avoided if possible because it does not keep Trio running in the background like other CGM options. Trio's own screen for this source says "CGM is not used as heartbeat." A heartbeat is the signal that wakes Trio to run a loop cycle while the phone is locked or Trio is in the background. Readings also depend on an internet connection.
-
-**Step 2**
-Selecting "Nightscout as CGM" opens its screen. If Nightscout is not connected yet, tap "Configure Nightscout" and enter your Nightscout details. See [Nightscout](../services/nightscout.md). Tap "Close" when you are done.
+While using Nightscout as a CGM is an option, it should be avoided if possible because it does not keep Trio running in the background like other CGM options. It also depends on an internet connection.
 
 **Step 3**
+If Nightscout is not connected yet, tap "Configure Nightscout" and enter your [Nightscout](../services/nightscout.md) details.
+
+**Step 4**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
 
 - - -
 
 ### xDrip4iOS
-To use xDrip4iOS as a CGM source, you must build it yourself with the same Apple Developer account you used to build your Trio app. You cannot use Shuggah or a version distributed by someone else's TestFlight. Please see the following for instructions on how to build xDrip4iOS yourself: [link](../../../usage/ecosystem/xdrip4ios.md)
+To use xDrip4iOS as a CGM source, you must build it yourself with the same Apple Developer account you used to build your Trio app. You cannot use Shuggah or a version distributed by someone else's TestFlight. See [xDrip4iOS](../../../usage/ecosystem/xdrip4ios.md) for how to set it up.
 
-However, if you are using Dexcom G6 or ONE with xDrip4iOS, you can choose the "Dexcom G6 / ONE" option in Trio rather than xDrip4iOS and pick "Listen to the Dexcom app" during setup. Trio then listens to the transmitter session that the other app on the same phone runs, even if you're using Shuggah or someone else's TestFlight of xDrip4iOS.
-
-**Step 2**
-Selecting xDrip4iOS opens its settings screen in Trio. Tap "Close" when you are done. To come back to it later, tap "xDrip4iOS" in `Settings` > `Devices` > `Continuous Glucose Monitor`.
-
-The screen shows what xDrip4iOS shares with Trio:
-
-- **Picture at the top:** tap it to open the xDrip4iOS app.
-- **Status:** a short status line, for example "Warming up", "Active", "Grace period", "CGM Sensor Expired", or "Glucose Data Stale". Calibration and reading-quality warnings from xDrip4iOS also appear here.
-- **Configuration:** "Data Source" shows the sensor or service xDrip4iOS reads from, and whether xDrip4iOS runs as "Master" (connected to the sensor itself) or "Follower" (downloading readings from a service). "Heartbeat" shows "Enabled" or "Not used".
-- **Sensor:** details such as sensor state, sensor type, serial number, start date, expiry, time remaining, transmitter ID, and transmitter battery.
-- **Readings:** the latest glucose reading and its time. Tap "History" for the list of recent readings.
-- **About this source:** the name and version of the app that provides the data. Tap it to open the xDrip4iOS documentation.
-
-Trio only shows the details that xDrip4iOS provides. The sensor details need xDrip4iOS version 7.0.0 or newer. With an older version, Trio still receives glucose readings, but most of this information is missing. The same sensor status also appears on Trio's home screen.
-
-!!! warning "Check that Heartbeat shows \"Enabled\""
-    A heartbeat is the signal that tells Trio to start a loop cycle while the phone is locked or Trio is in the background. Trio needs it for closed loop. If "Heartbeat" shows "Not used", Trio is not using a heartbeat from xDrip4iOS, and looping can stop when you are not looking at Trio. This happens when xDrip4iOS is not connected directly to a Bluetooth CGM, for example when it follows Nightscout or Dexcom Share. See [Heartbeat: What Keeps Trio Looping](../../../usage/ecosystem/xdrip4ios.md#heartbeat-what-keeps-trio-looping).
+However, if you are using Dexcom G6 or ONE with xDrip4iOS, you can choose the "Dexcom G6 / ONE" option in Trio instead and pick "Listen to the Dexcom app" during setup. This works even if you're using Shuggah or someone else's TestFlight of xDrip4iOS.
 
 **Step 3**
+Check that "Heartbeat" shows "Enabled" on Trio's xDrip4iOS screen.
+
+!!! warning "Without a heartbeat, looping can stop"
+    If "Heartbeat" shows "Not used", Trio may stop looping while the phone is locked or Trio is in the background. This happens when xDrip4iOS is not connected directly to a Bluetooth CGM, for example when it follows Nightscout or Dexcom Share. See [Heartbeat: What Keeps Trio Looping](../../../usage/ecosystem/xdrip4ios.md#heartbeat-what-keeps-trio-looping).
+
+**Step 4**
 Continue to [Connect Watch](smart-watch.md) _OR_ return to [New User Setup](../../new-user-setup.md)
 
 - - -
 
 ## After Your CGM Is Set Up
 
-Once a CGM is added, `Settings` > `Devices` > `Continuous Glucose Monitor` shows a button with the name of your CGM. Tap it to open that CGM's own screen, where you can see its status, change sensors, and find "Delete CGM". To switch to a different kind of CGM, delete the current one first, then tap "Add CGM".
-
-### Sensor status on the home screen
-
-Trio shows a short status tag with the glucose reading on the home screen when your CGM reports one, for example a warm-up countdown or the time left on the sensor. Warnings and critical problems, such as "Sensor Issue", "Signal Loss", or "Sensor Failed", are shown at any point in a sensor session, so that a missing or old reading comes with a reason. Which messages you see depends on your CGM.
+To see your CGM's status, change sensors, or delete the CGM, tap its name in `Settings` > `Devices` > `Continuous Glucose Monitor`. To switch to a different kind of CGM, delete the current one first.
 
 !!! warning "No readings means no automated adjustments"
     Trio cannot adjust insulin delivery to your glucose without current CGM readings. When your CGM shows a problem, use a blood glucose meter for treatment decisions and follow the plan you have agreed with your care team.
-
-Sensor alerts from directly connected CGMs, such as sensor expiring, sensor expired, and sensor failed, are delivered as Trio notifications. See [Trio Notifications](../notifications/trio-notifications.md).
-
-### Manual glucose entries
-
-A fingerstick value that you enter by hand does not replace or block CGM readings. CGM readings that arrive shortly before or after a manual entry are still stored. Trio's algorithm uses manual entries as well as CGM readings.
-
-### Share CGM Logs
-
-For CGMs that Trio connects to itself (all choices except Nightscout as CGM, xDrip4iOS, and Glucose Simulator), the CGM settings screen shows "Share CGM Logs". It creates one file you can send when asking for help. Logs can contain health data and device identifiers, so share them only with people you trust. To share all of Trio's logs, see [Share Logs](../../../help/share-logs.md).
 
 ### Read on Apple Watch (Dexcom only)
 
@@ -485,18 +415,18 @@ If a paired Apple Watch has the Trio watch app installed, the CGM settings scree
 
 ### Libre Calibrations
 
-With a FreeStyle Libre CGM selected, the CGM settings screen shows "Libre Calibrations". There you can add a "Meter glucose" value, see the resulting "Slope" and "Intercept", and use "Remove Last" or "Remove All". These calibrations change the glucose values Trio uses, which affects insulin dosing. A wrong meter value makes every later reading wrong. Talk with your care team before using this, and remove the calibrations if readings no longer match your meter.
+With a FreeStyle Libre CGM, you can add meter values under "Libre Calibrations" on the CGM settings screen.
+
+!!! warning "Calibrations affect insulin dosing"
+    These calibrations change the glucose values Trio uses for dosing. A wrong meter value makes every later reading wrong. Talk with your care team before using this, and remove the calibrations if readings no longer match your meter.
 
 - - -
 
 ## Smooth Glucose Value
 **Default:** _OFF_  
 
-Smooths CGM readings to reduce noise, using exponential smoothing. The method is based on the one used in AndroidAPS (AAPS). It combines one calculation that reacts quickly to recent changes with one that follows the longer trend.
+Smooths your CGM readings with Adaptive Smoothing, a method from AndroidAPS (AAPS) that follows real rises and falls while ignoring one-off spikes.
 
-- Trio always displays your actual (raw) CGM readings. Smoothing does not change the glucose values you see or your alerts.
-- The smoothed values are what Trio uses for its dosing decisions, so that it does not over-react to small or short-term changes.
-- When the setting is on, the main chart and the treatment chart show a light gray trend line for the smoothed values, Trio's history shows the smoothed value next to the original reading, and a long-press on a chart shows both values.
-- Smoothing needs 4 readings in a row, each arriving within 12 minutes of the one before it. It ignores sensor error values. Manual glucose entries are not smoothed.
+Trio uses the smoothed values for its dosing decisions, so it does not over-react to small or short-term changes. The glucose values you see and your alerts still use your actual (raw) CGM readings. The charts show the smoothed values as a light gray line.
 
 - - -
