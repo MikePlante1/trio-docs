@@ -9,7 +9,7 @@ The following pumps are compatible with Trio:
 * [DanaRS-v3](#danars)
 * [Medtrum Nano](#medtrum-nano) (200U and 300U)
 * [Older MiniMed pumps](#medtronic-pumps)
-* [Tandem Mobi (Beta)](#tandem-mobi)
+* [Tandem Mobi](#tandem-mobi)
 
 See [Add your insulin pump](../../../../configuration/settings/devices/pump.md) for how each pump is listed in the app and how to pair it.
 
@@ -200,10 +200,8 @@ Medtronic will not typically sell pump supplies directly to customers who have y
 ![tandem_mobi](img/tandem-mobi.png){width="250"}
 {align=center}
 
-!!! warning "Beta"
-    * Tandem Mobi support is included in Trio starting with version 1.1.0. In the in-app pump selection menu, it is listed as "Tandem Mobi (Beta)".
-    * The Tandem Mobi pump driver is still a beta. It delivers insulin, and it has had less real-world use than the other pump drivers. We encourage most people to wait while experienced users test this implementation.
-    * We encourage anyone interested in using the Tandem Mobi with Trio to read [these FAQs](https://nightscout.github.io/tandem-mobi/open-beta.html) first.
+!!! warning "New in Trio 1.1.0"
+    Trio's Tandem Mobi pump driver has had less real-world use than the other pump drivers. We encourage anyone interested in using the Tandem Mobi with Trio to read [these FAQs](https://nightscout.github.io/tandem-mobi/open-beta.html) first.
 
 !!! info "Known Limitations"
     * The Tandem Mobi pump will either vibrate or beep every 5 minutes when using Trio, Loop, or AndroidAPS. This is a hard technical limitation due to the current behavior of the pump which open-source developers cannot bypass at this time. The pump either makes an audible beep or a vibration (which you choose is user-configurable) in response to every Temp Basal, Bolus, or other insulin-delivery command. During testing, some users found the vibration motor to be more audible than the beep, which can be partially muffled through clothing and device placement. We are hopeful that a future pump software release will give users the ability to turn this off.
@@ -217,3 +215,5 @@ Things to know before you choose a Tandem Mobi for Trio:
 * **The pump can only be paired with one app.** Before pairing with Trio, the pump must be unpaired from any other app (including the Tandem mobile app) and removed from the iPhone's saved Bluetooth device list.
 * **Trio turns Control-IQ off.** Control-IQ is Tandem's own automated insulin delivery algorithm that runs on the pump. If Control-IQ is on when you pair, Trio tells you and turns it off during setup, so that Trio's algorithm controls insulin delivery instead. The two algorithms are not used at the same time.
 * **Recalled pumps cannot be used.** If Trio recognizes the pump's serial number as part of an FDA Class 1 device recall, setup stops and that pump cannot be used with Trio.
+
+See [Tandem Mobi setup](../../../../configuration/settings/devices/pump.md#tandem-mobi) for step-by-step pairing instructions.
