@@ -2,18 +2,35 @@
 
 ## Apple Watch
 
-On an Apple Watch, you can add carbs and boluses, set a temporary target, and display BG, IOB, COB, etc.
+On an Apple Watch, you can add carbs and boluses, set a temporary target, and display BG, IOB, COB, etc. Which actions are available depends on the [Watch Usage Mode](#watch-usage-mode).
 
 Trio has a companion app for the Apple Watch.  
 The companion app shows the loop status and current insulin and carbs onboard. 
 It also lets you add carbs, do a manual bolus, and set a temporary target.
 However, the companion app only serves as a remote control for the iPhone app; connection to the CGM and pump is still done through your iPhone, and you will have to bring it with you.
 
-Apple Watch Series 3 and newer are supported.  
+Trio needs watchOS 10.6 or newer. Apple Watch Series 4 and newer, and all Apple Watch SE and Ultra models, can run it.  
 Newer versions of the Apple Watch have better battery life and support an always-on display.
 
 ### Confirm Bolus Faster
 <!-- TODO: Add description of confirm bolus faster -->
+
+### Watch Usage Mode
+**Default:** _Companion_
+
+Watch Usage Mode lets you choose what you can do from the Apple Watch app. You can find this setting at **Settings → Devices → Smart Watch → Apple Watch → Watch Usage Mode**.
+
+#### Options
+**Companion:**  
+You can add carbs, meals and boluses, and set or cancel overrides and temporary targets.
+
+**Adjustments:**  
+You can set or cancel overrides and temporary targets, but you cannot add carbs, meals or boluses.
+
+**View:**  
+You cannot add carbs, meals or boluses, or set or cancel overrides and temporary targets.
+
+In every mode, you can see BG, IOB, COB and loop status on the watch, and you can snooze alarms. Buttons for actions that the selected mode does not allow are hidden on the watch.
 
 ### Contacts Configuration
 <!-- TODO: Add contacts configuration instructions -->
