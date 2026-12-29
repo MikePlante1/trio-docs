@@ -1,6 +1,6 @@
 ## Build with *Xcode* Cloud
 
-*Apple* can build the *Trio* app from your copy of *Trio* at *GitHub* and send it to *TestFlight*. You do the setup once, on your iPhone. You do not need a Mac. It is included with a paid *Apple Developer* account.
+*Apple* can build the *Trio* app from your copy of *Trio* at *GitHub* and send it to *TestFlight*. You do the setup once, on your iPhone, a computer or a tablet. You do not need a Mac. It is included with a paid *Apple Developer* account.
 
 !!! warning "This Method Is New, December 2026"
     Only a few people have used it so far, and the steps may change. The setup uses parts of *Apple*'s websites that *Apple* has not published, so it could stop working. If you get stuck, [ask for help](browser-build-errors.md#where-to-get-help-with-browser-build){: target="_blank" }.
@@ -24,9 +24,20 @@ This is for you if you build with a browser, and the *Trio* app is in your *Test
 
 1. In the *TestFlight* app, open your *Trio* app and [turn off **Automatic Updates**](install-from-testflight.md#disable-automatic-install-from-testflight){: target="_blank" }. Do this on every phone that gets your builds
 1. Sign in to [App Store Connect](https://appstoreconnect.apple.com){: target="_blank" }, open **Business**, and accept any agreement that is waiting. Otherwise you may be stopped later
-1. On your iPhone, follow the steps in [Build Trio with Xcode Cloud](https://loopkit.github.io/xcode-cloud-setup/trio/){: target="_blank" }
+1. On your iPhone, follow the steps in [Build Trio with Xcode Cloud](https://loopkit.github.io/xcode-cloud-setup/trio/){: target="_blank" }. If you prefer a larger screen, or the shortcut does not work for you, [use a computer or tablet](#use-a-computer-or-tablet) instead
+
+!!! warning "Use Only the Links on This Page"
+    Only open the guide from the link on this page, never from a link or file that someone sent you. The shortcut and the bookmark work while you are signed in to your *Apple Developer* account.
 
 Keep this page open too. The sections below help with steps where testers got stuck.
+
+### Use a Computer or Tablet
+
+You can do the setup in a web browser on a computer or tablet instead of your iPhone. You use a bookmark in place of the shortcut, and it opens the same form. You still need your iPhone to install *Trio* from *TestFlight*.
+
+1. Sync the `dev` branch of your fork first. The bookmark cannot check that your fork is ready
+1. In the [setup guide](https://loopkit.github.io/xcode-cloud-setup/trio/){: target="_blank" }, open **No iPhone handy, or the shortcut doesn't work?** and follow the steps there
+1. In the form, enter your *GitHub* username and change **Branch** from `main` to `dev` before you tap **Check**
 
 ### Find Share in Safari
 
